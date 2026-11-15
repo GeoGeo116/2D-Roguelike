@@ -4,9 +4,9 @@ public class CameraFollow : MonoBehaviour
 {
     public GameObject player;
     //Offset to the player
-    public float x=0;
-    public float y=4.5f;
-    public float z=-4f;
+    private float x=0;
+    private float y=4.5f;
+    private float z=-4f;
 
 
     void Update()

@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerMovementController : MonoBehaviour
@@ -32,13 +30,13 @@ public class PlayerMovementController : MonoBehaviour
         if (Input.GetKey(KeyCode.D))
         {
             transform.Translate(-speed * Time.deltaTime, 0, 0);
-            if(isFacingRight) flip();
+            if(!isFacingRight) flip();
         }
 
         if (Input.GetKey(KeyCode.A))
         {
             transform.Translate(speed * Time.deltaTime, 0, 0);
-            if(!isFacingRight) flip();
+            if(isFacingRight) flip();
         }
 
         if (Input.GetKey(KeyCode.W))

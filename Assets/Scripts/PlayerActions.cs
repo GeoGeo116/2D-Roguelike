@@ -2,15 +2,24 @@ using UnityEngine;
 //Used to handle attacks, anumation changes (not movement) etc.
 public class PlayerActions : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private Animator animator;
+
+    void Awake()
     {
-        
+        animator = GetComponentInChildren<Animator>();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+        if (Input.GetMouseButtonDown(0))
+        {
+            attack();
+        }
+    }
+
+    private void attack()
+    {
+        //Just update animation for now
+        animator.SetBool("2_Attack", true);
     }
 }
