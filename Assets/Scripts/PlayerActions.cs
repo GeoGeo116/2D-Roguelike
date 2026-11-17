@@ -3,10 +3,13 @@ using UnityEngine;
 public class PlayerActions : MonoBehaviour
 {
     private Animator animator;
-
+    private SPUM_Prefabs spum;
     void Awake()
     {
         animator = GetComponentInChildren<Animator>();
+        spum = GetComponentInChildren<SPUM_Prefabs>();
+
+        spum.OverrideControllerInit();
     }
 
     void Update()
@@ -20,6 +23,6 @@ public class PlayerActions : MonoBehaviour
     private void attack()
     {
         //Just update animation for now
-        animator.SetBool("2_Attack", true);
+        spum.PlayAnimation(PlayerState.ATTACK, 0);
     }
 }
