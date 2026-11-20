@@ -4,3 +4,5 @@ Used Packages (Unity Store):
 External Resources:
   - https://piiixl.itch.io/textures
   - https://toffeecraft.itch.io/ui-user-interface-mega-pack
+  - https://firepious.itch.io/underfire
+  - https://clockworkraven.itch.io/raven-fantasy-icons
