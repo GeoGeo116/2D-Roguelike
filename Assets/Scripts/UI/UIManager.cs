@@ -5,6 +5,7 @@ public class UIManager : MonoBehaviour
 {
 
     public GameObject pauseUI;
+    public GameObject inventoryUI;
     public void OnGameRestartPress()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);

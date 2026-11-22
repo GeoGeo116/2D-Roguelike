@@ -6,6 +6,7 @@ public class PlayerMovementController : MonoBehaviour
     public float speed = 2.5f;
     private Animator animator; //reference to the sprites animator
     private bool isFacingRight; //To check for animation flipping
+    [SerializeField] private Transform visual; //Just the sprite (Uniroot)
     
     void Start()
     {
@@ -53,10 +54,15 @@ public class PlayerMovementController : MonoBehaviour
     //Flip the animation left or right
     public void flip()
     {
+        if (visual == null)
+        {
+            Debug.LogError("Player not assigned visuals");
+            return;
+        }
         isFacingRight = !isFacingRight;
-        Vector3 theScale = transform.localScale;
-        theScale.x *= -1;
-        transform.localScale = theScale;
+        Vector3 scale =  visual.localScale; //ONLY FLIP VISUALLY
+        scale.x = Mathf.Abs(scale.x) * (isFacingRight ? 1f:-1f);
+        visual.localScale = scale;
     }
 
     public void changeState()
