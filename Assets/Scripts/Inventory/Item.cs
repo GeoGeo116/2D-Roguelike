@@ -7,25 +7,23 @@ public class Item : MonoBehaviour
 {
     [SerializeField] string itemName;  //The items name
     [SerializeField] Sprite sprite; //A reference to the items image
+    [TextArea][SerializeField] string itemDescription;
     private InventoryManager inventoryManager;
 
     void Start()
     {
-        //"InChildren" just in case i move this script to another object
-        inventoryManager = GameObject.Find("Inventory Panel").GetComponentInChildren<InventoryManager>();
+        inventoryManager = GameObject.Find("Inventory Panel").GetComponent<InventoryManager>();
     }
 
     void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.tag == "Player")
         {
-            Debug.Log("Collision detected");
             //Adds the item to the players inventory when "picked up"
-            if(inventoryManager.TryAddItem(itemName, sprite))
+            if(inventoryManager.TryAddItem(itemName, sprite, itemDescription))
             {
                 Destroy(gameObject); //Only destroy on successful pickup
             }
-            
         }
     }
 
