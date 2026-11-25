@@ -7,15 +7,29 @@ public class PlayerMovementController : MonoBehaviour
     private Animator animator; //reference to the sprites animator
     private bool isFacingRight; //To check for animation flipping
     [SerializeField] private Transform visual; //Just the sprite (Uniroot)
+
+    private SPUM_Prefabs spum;
     
     void Start()
     {
         isFacingRight = true;
+        animator = GetComponentInChildren<Animator>();
+        spum = GetComponentInChildren<SPUM_Prefabs>();
+
+        spum.OverrideControllerInit();
     }
 
     void Awake()
     {
         animator = GetComponentInChildren<Animator>();
+    }
+
+    void Update()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            attack();
+        }
     }
 
     // Update is called once per frame
@@ -63,6 +77,12 @@ public class PlayerMovementController : MonoBehaviour
         Vector3 scale =  visual.localScale; //ONLY FLIP VISUALLY
         scale.x = Mathf.Abs(scale.x) * (isFacingRight ? 1f:-1f);
         visual.localScale = scale;
+    }
+
+    private void attack()
+    {
+        //Just update animation for now
+        spum.PlayAnimation(PlayerState.ATTACK, 0);
     }
 
     public void changeState()
