@@ -1731,6 +1731,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4653941335150068188, guid: 81a169a76bbaf4c54b41b6823890732f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1688009562}
+    - targetCorrespondingSourceObject: {fileID: 4653941335150068188, guid: 81a169a76bbaf4c54b41b6823890732f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1688009564}
   m_SourcePrefab: {fileID: 100100000, guid: 81a169a76bbaf4c54b41b6823890732f, type: 3}
 --- !u!1 &1187822457
 GameObject:
@@ -8009,6 +8012,21 @@ MonoBehaviour:
   volume: 0.6
   minPitch: 0.9
   maxPitch: 1.15
+--- !u!114 &1688009564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1688009549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d3d1c5afdb27674483b0ab2035e9f42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSwordHit
+  damage: 1
+  range: 1.5
+  cooldown: 0.4
 --- !u!1 &1740949532
 GameObject:
   m_ObjectHideFlags: 0
@@ -8248,6 +8266,67 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1515485278}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1940602246
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4456458757622955733, guid: 1cad467b08d8b734aaa44186b5377bae, type: 3}
+      propertyPath: m_Name
+      value: Enemy Chaser
+      objectReference: {fileID: 0}
+    - target: {fileID: 5641526920980993198, guid: 1cad467b08d8b734aaa44186b5377bae, type: 3}
+      propertyPath: stopDistance
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8307949488111241750, guid: 1cad467b08d8b734aaa44186b5377bae, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.9465988
+      objectReference: {fileID: 0}
+    - target: {fileID: 8307949488111241750, guid: 1cad467b08d8b734aaa44186b5377bae, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.741
+      objectReference: {fileID: 0}
+    - target: {fileID: 8307949488111241750, guid: 1cad467b08d8b734aaa44186b5377bae, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2.925786
+      objectReference: {fileID: 0}
+    - target: {fileID: 8307949488111241750, guid: 1cad467b08d8b734aaa44186b5377bae, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8307949488111241750, guid: 1cad467b08d8b734aaa44186b5377bae, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8307949488111241750, guid: 1cad467b08d8b734aaa44186b5377bae, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8307949488111241750, guid: 1cad467b08d8b734aaa44186b5377bae, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8307949488111241750, guid: 1cad467b08d8b734aaa44186b5377bae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8307949488111241750, guid: 1cad467b08d8b734aaa44186b5377bae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8307949488111241750, guid: 1cad467b08d8b734aaa44186b5377bae, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1cad467b08d8b734aaa44186b5377bae, type: 3}
 --- !u!1 &1952724217
 GameObject:
   m_ObjectHideFlags: 0
@@ -8838,3 +8917,4 @@ SceneRoots:
   - {fileID: 620922896}
   - {fileID: 877996804}
   - {fileID: 390634877}
+  - {fileID: 1940602246}
