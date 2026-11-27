@@ -1,9 +1,9 @@
 using UnityEngine;
 
-public class PlayerMovementController : MonoBehaviour
+public class PlayerMovement : MonoBehaviour
 {
 
-    public float speed = 2.5f;
+    private float speed; //Will be set from PlayerManager
     private Animator animator; //reference to the sprites animator
     private bool isFacingRight; //To check for animation flipping
     [SerializeField] private Transform visual; //Just the sprite (Uniroot)
@@ -17,6 +17,7 @@ public class PlayerMovementController : MonoBehaviour
         spum = GetComponentInChildren<SPUM_Prefabs>();
 
         spum.OverrideControllerInit();
+        speed = gameObject.GetComponent<PlayerManager>().speed;
     }
 
     void Awake()

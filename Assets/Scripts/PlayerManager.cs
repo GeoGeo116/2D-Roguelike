@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerActions : MonoBehaviour
+public class PlayerManager : MonoBehaviour
 {
     //Player attributes
     public float health;
@@ -13,7 +13,6 @@ public class PlayerActions : MonoBehaviour
     void Start()
     {
         health = 100;
-        speed = 2.5f;
         switch (weaponType)
         {
             case "sword":
