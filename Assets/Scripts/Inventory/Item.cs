@@ -5,9 +5,7 @@ using UnityEngine.UIElements;
 //its item data
 public class Item : MonoBehaviour
 {
-    [SerializeField] string itemName;  //The items name
-    [SerializeField] Sprite sprite; //A reference to the items image
-    [TextArea][SerializeField] string itemDescription;
+    [SerializeField] private ItemData itemData;
     private InventoryManager inventoryManager;
 
     void Start()
@@ -20,7 +18,7 @@ public class Item : MonoBehaviour
         if (other.gameObject.tag == "Player")
         {
             //Adds the item to the players inventory when "picked up"
-            if(inventoryManager.TryAddItem(itemName, sprite, itemDescription))
+            if(inventoryManager.TryAddItem(itemData))
             {
                 Destroy(gameObject); //Only destroy on successful pickup
             }

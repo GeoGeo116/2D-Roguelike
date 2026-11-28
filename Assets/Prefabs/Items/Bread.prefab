@@ -86,7 +86,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.64, y: 0.64}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -137,13 +137,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae11d6432fde3ac40a685ae0aeebf1b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  itemName: Bread
-  sprite: {fileID: 21300000, guid: e8f18805e3a0b7d428f64fac6dfea84f, type: 3}
-  itemDescription: 'Freshly baked, straight from the oven with a crispy exterior.
-
-
-    Heals
-    for 3 HP'
+  itemData: {fileID: 11400000, guid: 1bf0dd33fa4d7dd46b63576a019d73a1, type: 2}
 --- !u!65 &2343809957905704162
 BoxCollider:
   m_ObjectHideFlags: 0

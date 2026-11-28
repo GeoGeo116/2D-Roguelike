@@ -6,9 +6,7 @@ using UnityEngine.UI;
 //Slot is updated to a weapon when obtained
 public class ItemSlot : MonoBehaviour, IPointerClickHandler //Used to detect clicks (for selecting item)
 {
-    public string itemName;
-    public Sprite itemSprite;
-    public string itemDescription;
+    public ItemData itemData;
     public bool isFilled; //To check whether the slot is in use
 
     [SerializeField] private Image itemImage;
@@ -28,16 +26,12 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler //Used to detect cli
     /// <summary>
     /// Adds an item to the inventory (slot)
     /// </summary>
-    /// <param name="itemName">The name of the item to add</param>
-    /// <param name="sprite">The sprite (image) of the item to add</param>
-    /// <param name="itemDescription">The description of the item to add</param>
-    public void AddItem(string itemName, Sprite sprite, string itemDescription)
+    /// <param name="itemData">The item data, containing name, icon and description</param>
+    public void AddItem(ItemData itemData)
     {
-        this.itemName = itemName;
-        this.itemSprite = sprite;
-        this.itemDescription = itemDescription;
+        this.itemData = itemData;
         isFilled = true; //Slot has been set
-        itemImage.sprite = sprite; //Update the item slots image
+        itemImage.sprite = itemData.icon; //Update the item slots image
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -69,9 +63,7 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler //Used to detect cli
     /// </summary>
     public void ClearItem()
     {
-        itemName = null;
-        itemSprite = emptySprite;
-        itemDescription = null;
+        itemData = null;
         isFilled = false;
         selected = false;
         selectedBorder.SetActive(false);

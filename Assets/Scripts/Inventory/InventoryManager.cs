@@ -9,11 +9,12 @@ public class InventoryManager : MonoBehaviour
 {
     public GameObject inventoryMenu;
     public List<ItemSlot> itemSlots; //keep track of the items held
+    public ItemSlot armourSlot; //Can only be used for armour
     private bool activated; //Whether or not menu is activated
     private int inUse; //Keep track of how many slots have been used
     private int maxSlots = 15;
 
-    //Inventory Description side (update them)
+    //References to Inventory Description side (update them)
     [SerializeField] private Image detailsImage;
     [SerializeField] private TMP_Text detailsName;
     [SerializeField] private TMP_Text detailsDescription;
@@ -38,18 +39,16 @@ public class InventoryManager : MonoBehaviour
     /// <summary>
     /// Attempts to add the add the item to the inventory
     /// </summary>
-    /// <param name="itemName">The name of the item to add</param>
-    /// <param name="sprite">The sprite (image) of the item</param>
-    /// <param name="itemDescription">The description of the item</param>
+    /// <param name="itemData">The item data, containing name, icon and description</param>
     /// <returns></returns>
-    public bool TryAddItem(string itemName, Sprite sprite, string itemDescription)
+    public bool TryAddItem(ItemData itemData)
     {
         if(inUse==maxSlots) return false; //Dont add if inventory is full
         for (int i = 0; i < itemSlots.Count; i++)
         {
             if (!itemSlots[i].isFilled)
             {
-                itemSlots[i].AddItem(itemName, sprite, itemDescription); //Add the item to the slot
+                itemSlots[i].AddItem(itemData); //Add the item to the slot
                 inUse++;
                 return true;
             }
@@ -77,9 +76,9 @@ public class InventoryManager : MonoBehaviour
     /// <param name="slot">The slot containing the item to display</param>
     public void ShowItemDetails(ItemSlot slot)
     {
-        detailsImage.sprite = slot.itemSprite;
-        detailsName.text = slot.itemName;
-        detailsDescription.text = slot.itemDescription;
+        detailsImage.sprite = slot.itemData.icon;
+        detailsName.text = slot.itemData.itemName;
+        detailsDescription.text = slot.itemData.description;
     }
 
     /// <summary>

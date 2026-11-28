@@ -4,6 +4,7 @@ public class PlayerManager : MonoBehaviour
 {
     //Player attributes
     public float health;
+    public float maxHealth;
     public float defence;
     public float speed;
     public float range; 
