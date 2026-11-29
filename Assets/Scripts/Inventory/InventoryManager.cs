@@ -171,8 +171,8 @@ public class InventoryManager : MonoBehaviour
     /// </summary>
     public void refreshStats()
     {
-        healthStat.text = "HP: "+player.health+"/"+player.maxHealth;
-        defenceStat.text = "Defence: "+player.defence;
-        speedStat.text = "Speed: "+player.speed; 
+        healthStat.text = "HP: \n"+player.health+"/"+player.maxHealth;
+        defenceStat.text = "Defence: \n"+player.defence;
+        speedStat.text = "Speed: \n"+player.speed; 
     }
 }
