@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Strawberry Pie
   icon: {fileID: 21300000, guid: 16c361278eef479459aeed49fb50c4d8, type: 3}
-  description: 
+  description: 'Are these magical strawberries?
+
+    +10 Health'
   category: 0
   stat: 2
-  amount: 5
+  amount: 10
   duration: 0

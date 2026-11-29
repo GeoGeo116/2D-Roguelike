@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Max Health Scroll
   icon: {fileID: 21300000, guid: b897be2d9143f6442a623c0f5cfbf92b, type: 3}
-  description: 
+  description: 'On the road to immortality?
+
+    +3 Max Health'
   category: 2
   stat: 3
   amount: 3

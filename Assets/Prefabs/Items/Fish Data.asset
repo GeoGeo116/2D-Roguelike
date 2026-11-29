@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: FIsh
   icon: {fileID: 21300000, guid: 2ecfc0ac123f8d64593628923caaa649, type: 3}
-  description: 
+  description: 'Mmmmmm fish
+
+    +4 HP'
   category: 0
   stat: 2
   amount: 4

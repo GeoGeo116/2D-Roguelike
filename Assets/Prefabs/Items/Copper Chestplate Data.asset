@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Copper Chestplate
   icon: {fileID: 21300000, guid: 81a97b64ae27f36458a9941ce52ce249, type: 3}
-  description: 
+  description: 'Lightweight but firm armour
+
+    +10 Defence'
   category: 1
   stat: 0
   amount: 10

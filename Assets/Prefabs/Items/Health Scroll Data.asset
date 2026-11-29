@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemName: Health Scroll
   icon: {fileID: 21300000, guid: 2b34929425bfcdd4987309f48b907c3f, type: 3}
-  description: 
+  description: 'It feels like a redbull... but better
+
+    +10 HP'
   category: 2
   stat: 2
   amount: 10

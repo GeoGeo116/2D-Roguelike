@@ -16,7 +16,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: e8f18805e3a0b7d428f64fac6dfea84f, type: 3}
   description: 'A nice, warm, toasty loaf of bread.
 
-    Heals 3 HP'
+    +3 HP'
   category: 0
   stat: 2
   amount: 3
