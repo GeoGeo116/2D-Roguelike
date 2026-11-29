@@ -10,14 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2b3f7f0939a87dc4bb02816ac1a8e011, type: 3}
-  m_Name: BreadData
+  m_Name: Speed Scroll Data
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: Bread
-  icon: {fileID: 0}
-  description: 'A nice, warm, toasty loaf of bread.
-
-    Heals 3 HP'
-  category: 0
-  stat: 3
-  amount: 3
-  duration: 0
+  itemName: Speed Scroll
+  icon: {fileID: 21300000, guid: 49a08c9b4af55c447aa851318492f68b, type: 3}
+  description: 
+  category: 2
+  stat: 1
+  amount: 1
+  duration: 20

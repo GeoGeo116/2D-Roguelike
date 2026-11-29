@@ -2062,16 +2062,28 @@ PrefabInstance:
       value: Bread
       objectReference: {fileID: 0}
     - target: {fileID: 9027456667278373724, guid: 203c8171fb7f45d4aa8255f283a4ce02, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.42017
+      objectReference: {fileID: 0}
+    - target: {fileID: 9027456667278373724, guid: 203c8171fb7f45d4aa8255f283a4ce02, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.42017
+      objectReference: {fileID: 0}
+    - target: {fileID: 9027456667278373724, guid: 203c8171fb7f45d4aa8255f283a4ce02, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.42017
+      objectReference: {fileID: 0}
+    - target: {fileID: 9027456667278373724, guid: 203c8171fb7f45d4aa8255f283a4ce02, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.2291698
+      value: -1.52
       objectReference: {fileID: 0}
     - target: {fileID: 9027456667278373724, guid: 203c8171fb7f45d4aa8255f283a4ce02, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.86
+      value: 0.29
       objectReference: {fileID: 0}
     - target: {fileID: 9027456667278373724, guid: 203c8171fb7f45d4aa8255f283a4ce02, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.5889839
+      value: -1.46
       objectReference: {fileID: 0}
     - target: {fileID: 9027456667278373724, guid: 203c8171fb7f45d4aa8255f283a4ce02, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3151,7 +3163,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 965158407}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2121762951}
+        m_TargetAssemblyTypeName: InventoryManager, Assembly-CSharp
+        m_MethodName: UseSelected
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &965158407
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10280,7 +10304,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerActions
   health: 0
-  maxHealth: 0
+  maxHealth: 100
   defence: 0
   speed: 0
   range: 0
@@ -11590,6 +11614,8 @@ MonoBehaviour:
   - {fileID: 34608848}
   - {fileID: 1345185727}
   - {fileID: 207449936}
+  armourSlot: {fileID: 0}
+  player: {fileID: 1688009558}
   detailsImage: {fileID: 459009858}
   detailsName: {fileID: 1718484265}
   detailsDescription: {fileID: 535259521}

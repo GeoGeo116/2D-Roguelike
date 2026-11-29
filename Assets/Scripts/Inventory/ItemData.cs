@@ -1,7 +1,7 @@
 using UnityEngine;
 
 public enum ItemCategory{Food, Armour, Scroll}; //What item type it is
-public enum Stat {Defence, Speed, Range, Health, MaxHealth}; //Which stat it affects
+public enum Stat {Defence, Speed, Health, MaxHealth}; //Which stat it affects
 
 [CreateAssetMenu(fileName = "ItemData", menuName = "Scriptable Objects/ItemData")]
 

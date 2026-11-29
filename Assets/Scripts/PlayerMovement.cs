@@ -2,11 +2,10 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-
-    private float speed; //Will be set from PlayerManager
     private Animator animator; //reference to the sprites animator
     private bool isFacingRight; //To check for animation flipping
     [SerializeField] private Transform visual; //Just the sprite (Uniroot)
+    private PlayerManager playerManager; //to cache player manager for speed
 
     private SPUM_Prefabs spum;
     
@@ -17,12 +16,12 @@ public class PlayerMovement : MonoBehaviour
         spum = GetComponentInChildren<SPUM_Prefabs>();
 
         spum.OverrideControllerInit();
-        speed = gameObject.GetComponent<PlayerManager>().speed;
     }
 
     void Awake()
     {
         animator = GetComponentInChildren<Animator>();
+        playerManager = GetComponent<PlayerManager>();
     }
 
     void Update()
@@ -36,6 +35,7 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        float speed = playerManager.speed * Time.fixedDeltaTime;
         //For animation
         bool isMoving = Input.GetKey(KeyCode.W) ||
                         Input.GetKey(KeyCode.A) || 
@@ -45,24 +45,24 @@ public class PlayerMovement : MonoBehaviour
         //Move character
         if (Input.GetKey(KeyCode.D))
         {
-            transform.Translate(-speed * Time.deltaTime, 0, 0);
+            transform.Translate(-speed, 0, 0);
             if(!isFacingRight) flip();
         }
 
         if (Input.GetKey(KeyCode.A))
         {
-            transform.Translate(speed * Time.deltaTime, 0, 0);
+            transform.Translate(speed, 0, 0);
             if(isFacingRight) flip();
         }
 
         if (Input.GetKey(KeyCode.W))
         {
-            transform.Translate(0, 0, -speed * Time.deltaTime);
+            transform.Translate(0, 0, -speed);
         }
 
         if (Input.GetKey(KeyCode.S))
         {
-            transform.Translate(0, 0, speed * Time.deltaTime);
+            transform.Translate(0, 0, speed);
         }
     }
 

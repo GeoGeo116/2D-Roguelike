@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem.Interactions;
 using UnityEngine.UI;
 
 //Used to manage the players inventory
@@ -13,6 +14,8 @@ public class InventoryManager : MonoBehaviour
     private bool activated; //Whether or not menu is activated
     private int inUse; //Keep track of how many slots have been used
     private int maxSlots = 15;
+
+    [SerializeField] private PlayerManager player; //A ref to the player for stat changes
 
     //References to Inventory Description side (update them)
     [SerializeField] private Image detailsImage;
@@ -89,6 +92,21 @@ public class InventoryManager : MonoBehaviour
         detailsImage.sprite = null;
         detailsName.text = string.Empty;
         detailsDescription.text = string.Empty;
+    }
+
+    /// <summary>
+    /// Attempts to use the selected item to change the players' stats
+    /// </summary>
+    public void UseSelected()
+    {
+        ItemSlot selectedSlot = itemSlots.Find(slot => slot.selected);
+        if(selectedSlot==null || selectedSlot.itemData==null) return;
+
+        if(!player.ApplyItem(selectedSlot.itemData)) return; //If the player cant apply the item
+        selectedSlot.ClearItem();
+        inUse--;
+        ClearItemDetails();
+        
     }
 
     /// <summary>
