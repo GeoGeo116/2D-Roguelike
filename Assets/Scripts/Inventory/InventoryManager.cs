@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
+using Unity.Android.Gradle.Manifest;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem.Interactions;
 using UnityEngine.UI;
@@ -9,13 +11,19 @@ using UnityEngine.UI;
 public class InventoryManager : MonoBehaviour
 {
     public GameObject inventoryMenu;
-    public List<ItemSlot> itemSlots; //keep track of the items held
-    public ItemSlot armourSlot; //Can only be used for armour
     private bool activated; //Whether or not menu is activated
     private int inUse; //Keep track of how many slots have been used
     private int maxSlots = 15;
 
     [SerializeField] private PlayerManager player; //A ref to the player for stat changes
+
+    public ItemSlot armourSlot; //Can only be used for armour
+    //Stats
+    [SerializeField] private TMP_Text healthStat;
+    [SerializeField] private TMP_Text defenceStat;
+    [SerializeField] private TMP_Text speedStat;
+
+    public List<ItemSlot> itemSlots; //keep track of the items held
 
     //References to Inventory Description side (update them)
     [SerializeField] private Image detailsImage;
@@ -33,6 +41,7 @@ public class InventoryManager : MonoBehaviour
         }
         else if (Input.GetButtonDown("Inventory") && !activated)
         {
+            refreshStats();
             Time.timeScale = 0; //Pauses the game when in the inventory
             inventoryMenu.SetActive(true);
             activated = true;
@@ -96,17 +105,25 @@ public class InventoryManager : MonoBehaviour
 
     /// <summary>
     /// Attempts to use the selected item to change the players' stats
+    /// If the item is armour, equip it to the armour slot and swap with original
     /// </summary>
     public void UseSelected()
     {
         ItemSlot selectedSlot = itemSlots.Find(slot => slot.selected);
         if(selectedSlot==null || selectedSlot.itemData==null) return;
 
+        //If an armour piece
+        if(selectedSlot.itemData.category == ItemCategory.Armour)
+        {
+           EquipArmour(selectedSlot);
+           return; //so rest of code doesnt run
+        }
+
         if(!player.ApplyItem(selectedSlot.itemData)) return; //If the player cant apply the item
         selectedSlot.ClearItem();
         inUse--;
         ClearItemDetails();
-        
+        refreshStats();
     }
 
     /// <summary>
@@ -119,5 +136,43 @@ public class InventoryManager : MonoBehaviour
         selectedSlot.ClearItem();
         inUse--;
         ClearItemDetails();
+    }
+
+    /// <summary>
+    /// Equips the currently selected armour piece
+    /// Swaps with the piece the player is wearing if applicable
+    /// </summary>
+    /// <param name="selected">The slot that is currently selected in the inventory</param>
+    public void EquipArmour(ItemSlot selected)
+    {
+        ItemData oldArmour = armourSlot.itemData;
+        ItemData newArmour = selected.itemData;
+
+        armourSlot.AddItem(newArmour);
+
+        if (oldArmour == null)
+        {
+            selected.ClearItem(); //just clear selected and decrease in use
+            inUse--;    
+        }
+        else
+        {
+            selected.AddItem(oldArmour); //swap new with old
+        }
+        float oldDefence = 0;
+        if(oldArmour!=null) oldDefence+=oldArmour.amount;
+        player.defence += newArmour.amount - oldDefence;
+        DeselectAllSlots();
+        refreshStats();
+    }
+
+    /// <summary>
+    /// Refreshes the health, defence and speed stats displayed in the inventory window
+    /// </summary>
+    public void refreshStats()
+    {
+        healthStat.text = "HP: "+player.health+"/"+player.maxHealth;
+        defenceStat.text = "Defence: "+player.defence;
+        speedStat.text = "Speed: "+player.speed; 
     }
 }

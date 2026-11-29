@@ -17,5 +17,5 @@ MonoBehaviour:
   description: 
   category: 1
   stat: 0
-  amount: 0
+  amount: 10
   duration: 0

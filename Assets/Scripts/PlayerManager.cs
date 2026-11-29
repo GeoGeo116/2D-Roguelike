@@ -63,9 +63,6 @@ public class PlayerManager : MonoBehaviour
                 if(health>=maxHealth)  return false;
                 health = Mathf.Min(maxHealth, health+itemData.amount); //Heals to new or max HP, not over
                 return true;
-            case ItemCategory.Armour:
-                ChangeStat(Stat.Defence, itemData.amount);
-                return true;
             case ItemCategory.Scroll:
                 if(itemData.duration > 0) //If not temporary
                 {

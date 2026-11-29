@@ -8,6 +8,7 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler //Used to detect cli
 {
     public ItemData itemData;
     public bool isFilled; //To check whether the slot is in use
+    public bool isArmourSlot; //To prevent armour slot from being clicked
 
     [SerializeField] private Image itemImage;
     [SerializeField] private Sprite emptySprite; //Use UImask for empty sprite image
@@ -36,19 +37,7 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler //Used to detect cli
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if(eventData.button == PointerEventData.InputButton.Left)
-        {
-            OnLeftClick();
-        }
-    }
-
-    /// <summary>
-    /// On click of a slot, select the slot if not already selected
-    /// Or deselect if already selected
-    /// </summary>
-    public void OnLeftClick()
-    {
-        if(!isFilled) return; //To prevent clicking empty slots
+        if(!isFilled || isArmourSlot) return; //To prevent clicking empty slots or armour slot
         bool wasSelected = selected; //to remember if it was selected before deselecting all
         inventoryManager.DeselectAllSlots();
         if (wasSelected) return;
