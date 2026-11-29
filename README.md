@@ -1,5 +1,8 @@
 Used Packages (Unity Store):
   - Sprite Package: https://assetstore.unity.com/packages/2d/characters/pixel-units-spum-bundle-pack-basic-192104
+  - Weapon SFX: https://assetstore.unity.com/packages/audio/sound-fx/demo-ancient-weapons-pack-free-173519
+  - Footsteps: https://assetstore.unity.com/packages/audio/sound-fx/foley/footsteps-essentials-189879
+  - Menu Music: https://assetstore.unity.com/packages/audio/music/8bit-music-062022-225623
 
 External Resources:
   - https://piiixl.itch.io/textures
