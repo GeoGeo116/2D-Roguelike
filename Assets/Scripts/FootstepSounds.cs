@@ -49,7 +49,7 @@ public class FootstepSounds : MonoBehaviour
 
     void PlayStep()
     {
-        if (footstepClips.Length == 0) return;
+        if (footstepClips == null || footstepClips.Length == 0) return;
 
         AudioClip clip = footstepClips[Random.Range(0, footstepClips.Length)];
         if (clip == null) return;

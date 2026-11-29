@@ -8,6 +8,7 @@ public class PlayerMovement : MonoBehaviour
     private PlayerManager playerManager; //to cache player manager for speed
 
     private SPUM_Prefabs spum;
+    private SwordSounds swordSounds;
     
     void Start()
     {
@@ -22,6 +23,9 @@ public class PlayerMovement : MonoBehaviour
     {
         animator = GetComponentInChildren<Animator>();
         playerManager = GetComponent<PlayerManager>();
+
+        // find the sword sound script on this object, a child, or the parent
+        swordSounds = GetComponentInChildren<SwordSounds>();
     }
 
     void Update()
@@ -84,6 +88,7 @@ public class PlayerMovement : MonoBehaviour
     {
         //Just update animation for now
         spum.PlayAnimation(PlayerState.ATTACK, 0);
+        if (swordSounds != null) swordSounds.PlaySwing();
     }
 
     public void changeState()

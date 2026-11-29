@@ -16,6 +16,7 @@ public class InventoryManager : MonoBehaviour
     private int maxSlots = 15;
 
     [SerializeField] private PlayerManager player; //A ref to the player for stat changes
+    [SerializeField] private Sprite emptySprite; //UIMask for empty slots
 
     public ItemSlot armourSlot; //Can only be used for armour
     //Stats
@@ -98,7 +99,7 @@ public class InventoryManager : MonoBehaviour
     /// </summary>
     public void ClearItemDetails()
     {
-        detailsImage.sprite = null;
+        detailsImage.sprite = emptySprite;
         detailsName.text = string.Empty;
         detailsDescription.text = string.Empty;
     }

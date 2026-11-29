@@ -11,7 +11,7 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler //Used to detect cli
     public bool isArmourSlot; //To prevent armour slot from being clicked
 
     [SerializeField] private Image itemImage;
-    [SerializeField] private Sprite emptySprite; //Use UImask for empty sprite image
+    [SerializeField] private Sprite emptySprite;//Use UImask for empty sprite image
 
     //Used to display border if currently selected
     public GameObject selectedBorder;

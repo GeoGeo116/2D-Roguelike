@@ -17,7 +17,7 @@ public class SwordSounds : MonoBehaviour
 
     public void PlaySwing()
     {
-        if (swingClips.Length == 0) return;
+        if (swingClips == null || swingClips.Length == 0) return;
 
         AudioClip clip = swingClips[Random.Range(0, swingClips.Length)];
         if (clip == null) return;
