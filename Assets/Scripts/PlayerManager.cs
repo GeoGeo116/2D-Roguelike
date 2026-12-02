@@ -12,12 +12,14 @@ public class PlayerManager : MonoBehaviour
     public float defence; //Multiplicative, e.g. 50 defence reduces health by 50%
     public float speed;
     public string weaponType; //Can be sword, gun, axe...
+    public int coins; //Currency for shop
 
     //Stats initially set depending on weapon type
     void Start()
     {
         health = 100;
         maxHealth = 100;
+        coins = 0;
         switch (weaponType)
         {
             case "sword":
@@ -36,11 +38,6 @@ public class PlayerManager : MonoBehaviour
                 defence = 0;
                 break;
         }
-    }
-
-    void Update()
-    {
-        
     }
 
     /// <summary>
@@ -118,6 +115,26 @@ public class PlayerManager : MonoBehaviour
         ChangeStat(stat, amount);
         yield return new WaitForSeconds(duration); //Waits for <duration> seconds before removing (using coroutines)
         ChangeStat(stat, -amount);
+    }
+
+    private void addCoins(int amount)
+    {
+        coins += amount;
+    }
+
+    /// <summary>
+    /// Attempts to spend <amount> number of coins
+    /// </summary>
+    /// <param name="amount">The amount of coins trying to be spent, typically the cost of an item</param>
+    /// <returns>Returns true if the purchase can be made, false if not</returns>
+    private bool spendCoins(int amount)
+    {
+        if (amount > coins)
+        {
+            return false;
+        }
+        coins -= amount;
+        return true;
     }
     
 }

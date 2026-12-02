@@ -9,3 +9,5 @@ External Resources:
   - https://toffeecraft.itch.io/ui-user-interface-mega-pack
   - https://firepious.itch.io/underfire
   - https://clockworkraven.itch.io/raven-fantasy-icons
+  - https://mrdakerchan.itch.io/pixel-top-down-dungeon
+  - https://harrynordic.itch.io/pixel-art-furniture-topdown-rpg-asset-pack
