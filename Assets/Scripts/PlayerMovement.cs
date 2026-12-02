@@ -61,12 +61,12 @@ public class PlayerMovement : MonoBehaviour
 
         if (Input.GetKey(KeyCode.W))
         {
-            transform.Translate(0, 0, -speed);
+            transform.Translate(0, speed, 0);
         }
 
         if (Input.GetKey(KeyCode.S))
         {
-            transform.Translate(0, 0, speed);
+            transform.Translate(0, -speed, 0);
         }
     }
 

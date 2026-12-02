@@ -21,15 +21,15 @@ public class PlayerManager : MonoBehaviour
         switch (weaponType)
         {
             case "sword":
-                speed = 2;
+                speed = 4;
                 defence = 25;
                 break;
             case "gun":
-                speed = 2.5f;
+                speed = 5;
                 defence = 10;
                 break;
             case "axe":
-                speed = 1.5f;
+                speed = 3;
                 defence = 50;
                 break;
             default:
