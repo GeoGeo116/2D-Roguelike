@@ -13,7 +13,7 @@ public class Item : MonoBehaviour
         inventoryManager = GameObject.Find("Inventory Panel").GetComponent<InventoryManager>();
     }
 
-    void OnTriggerEnter(Collider other)
+    void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.tag == "Player")
         {

@@ -23,6 +23,8 @@ public class InventoryManager : MonoBehaviour
     [SerializeField] private TMP_Text healthStat;
     [SerializeField] private TMP_Text defenceStat;
     [SerializeField] private TMP_Text speedStat;
+    [SerializeField] private TMP_Text coinsStat;
+    [SerializeField] private TMP_Text mainHealth; //Reference to the HP on the main UI
 
     public List<ItemSlot> itemSlots; //keep track of the items held
 
@@ -173,7 +175,17 @@ public class InventoryManager : MonoBehaviour
     public void refreshStats()
     {
         healthStat.text = "HP: \n"+player.health+"/"+player.maxHealth;
-        defenceStat.text = "Defence: \n"+player.defence;
-        speedStat.text = "Speed: \n"+player.speed; 
+        defenceStat.text = "Def: \n"+player.defence;
+        speedStat.text = "Spd: \n"+player.speed; 
+        coinsStat.text = "Coins: \n"+player.coins; 
+        mainHealth.text = "HP: "+player.health+"/"+player.maxHealth;
+        if(player.health/player.maxHealth <= 0.2) //If health less than 20% set to red else white
+        {
+            mainHealth.color = new Color(255,0,0);
+        }
+        else
+        {
+            mainHealth.color = new Color(255,255,255);
+        }
     }
 }
