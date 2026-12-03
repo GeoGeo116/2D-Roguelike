@@ -3641,6 +3641,17 @@ MonoBehaviour:
   x: 0
   y: 0
   z: -1
+--- !u!114 &320186471 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5563484547375869749, guid: aca7d1999bfb1be4d882f3d0a0bf8f92, type: 3}
+  m_PrefabInstance: {fileID: 786666945}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &341970295
 GameObject:
   m_ObjectHideFlags: 0
@@ -4007,7 +4018,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Item Name
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
   m_sharedMaterial: {fileID: 2140032, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
@@ -4387,7 +4398,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Item Description
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
   m_sharedMaterial: {fileID: 2140032, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
@@ -8903,6 +8914,10 @@ PrefabInstance:
       propertyPath: noSelect
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7597803385844346207, guid: aca7d1999bfb1be4d882f3d0a0bf8f92, type: 3}
+      propertyPath: itemImage
+      value: 
+      objectReference: {fileID: 320186471}
     - target: {fileID: 7597803385844346207, guid: aca7d1999bfb1be4d882f3d0a0bf8f92, type: 3}
       propertyPath: emptySprite
       value: 
@@ -24237,7 +24252,7 @@ MonoBehaviour:
   defence: 0
   speed: 0
   weaponType: sword
-  coins: 0
+  coins: 100
 --- !u!114 &1688009559
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29221,7 +29236,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Cost: 0'
+  m_text: 'Cost:'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
   m_sharedMaterial: {fileID: 2140032, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}

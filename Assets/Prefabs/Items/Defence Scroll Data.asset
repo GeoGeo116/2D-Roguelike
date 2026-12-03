@@ -17,6 +17,7 @@ MonoBehaviour:
   description: 'You feel your skin harden
 
     +3 defence'
+  cost: 100
   category: 2
   stat: 0
   amount: 3

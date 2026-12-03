@@ -17,6 +17,7 @@ MonoBehaviour:
   description: 'Lightweight but firm armour
 
     +10 Defence'
+  cost: 160
   category: 1
   stat: 0
   amount: 10

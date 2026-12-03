@@ -17,6 +17,7 @@ MonoBehaviour:
   description: 'Are these magical strawberries?
 
     +10 Health'
+  cost: 60
   category: 0
   stat: 2
   amount: 10

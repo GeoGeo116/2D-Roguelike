@@ -55,6 +55,7 @@ public class ShopManager : MonoBehaviour, IItemSlotOwner
         detailsImage.sprite = slot.itemData.icon;
         detailsName.text = slot.itemData.itemName;
         detailsDescription.text = slot.itemData.description;
+        detailsCost.text = "Cost: "+slot.itemData.cost;
     }
 
     /// <summary>

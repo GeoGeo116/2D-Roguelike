@@ -17,6 +17,7 @@ MonoBehaviour:
   description: 'You feel your blood pump faster
 
     +1 Speed'
+  cost: 70
   category: 2
   stat: 1
   amount: 1
