@@ -1,0 +1,142 @@
+using System;
+using System.Collections;
+using JetBrains.Annotations;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerManager : MonoBehaviour
+{
+    //Player attributes
+    public float health;
+    public float maxHealth;
+    public float defence; //Multiplicative, e.g. 50 defence reduces health by 50%
+    public float speed;
+    public string weaponType; //Can be sword, gun, axe...
+    public int coins; //Currency for shop
+
+    //Stats initially set depending on weapon type
+    void Start()
+    {
+        health = 100;
+        maxHealth = 100;
+        coins = 100;
+        switch (weaponType)
+        {
+            case "sword":
+                speed = 4;
+                defence = 25;
+                break;
+            case "gun":
+                speed = 5;
+                defence = 10;
+                break;
+            case "axe":
+                speed = 3;
+                defence = 50;
+                break;
+            default:
+                defence = 0;
+                break;
+        }
+    }
+
+    /// <summary>
+    /// Used to apply effects, buffs or other changes to the player.
+    /// Can buff or nerf certain attributes either permenantly or temporarily
+    /// </summary>
+    /// <param name="itemData">The data of the item the player is trying to use</param>
+    /// <returns>Returns true if the player can use it, false if thye cannot</returns>
+    public bool ApplyItem(ItemData itemData)
+    {
+        
+        if (itemData == null)
+        {
+            return false; //Maybe display no item selected in desc side
+        }
+
+        switch (itemData.category)
+        {
+            case ItemCategory.Food:
+                if(health>=maxHealth)  return false;
+                health = Mathf.Min(maxHealth, health+itemData.amount); //Heals to new or max HP, not over
+                return true;
+            case ItemCategory.Scroll:
+                if(itemData.duration > 0) //If not temporary
+                {
+                    StartCoroutine(ApplyTempStat(itemData.stat, itemData.amount, itemData.duration));
+                    return true;
+                }
+                else
+                {
+                    return ChangeStat(itemData.stat, itemData.amount);
+                }
+            default:
+                return false;
+        }
+    }
+
+    /// <summary>
+    /// Updates a specific stat for the player (for scroll use)
+    /// This change is permenant
+    /// </summary>
+    /// <param name="stat">The target stat/attribute (e.g. health etc.)</param>
+    /// <param name="amount">How much to change the stat by</param>
+    /// <returns>Whether or not the effect can be applied</returns>
+    private bool ChangeStat(Stat stat, float amount)
+    {
+        switch (stat)
+        {
+            case Stat.Defence:
+                defence += amount;
+                return true;
+            case Stat.Health:
+                if(health>=maxHealth)  return false;
+                health = Mathf.Clamp(health+amount, 0, maxHealth); //So it doesnt go below 0 (temp effects)
+                return true;
+            case Stat.MaxHealth:
+                maxHealth = Mathf.Max(1, maxHealth+amount); //So it doesnt go below 1 (temp)
+                health = Mathf.Min(health,maxHealth);
+                return true;
+            case Stat.Speed:
+                speed+=amount;
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    /// <summary>
+    /// Applies a temporary change to the player, most commonly from scrolls
+    /// </summary>
+    /// <param name="stat">The stat/attribute to change</param>
+    /// <param name="amount">How much to change the stat by</param>
+    /// <param name="duration">How long the stat change lasts for (in seconds)</param>
+    /// <returns></returns>
+    private IEnumerator ApplyTempStat(Stat stat, float amount, float duration)
+    {
+        ChangeStat(stat, amount);
+        yield return new WaitForSeconds(duration); //Waits for <duration> seconds before removing (using coroutines)
+        ChangeStat(stat, -amount);
+    }
+
+    public void addCoins(int amount)
+    {
+        coins += amount;
+    }
+
+    /// <summary>
+    /// Attempts to spend <amount> number of coins
+    /// </summary>
+    /// <param name="amount">The amount of coins trying to be spent, typically the cost of an item</param>
+    /// <returns>Returns true if the purchase can be made, false if not</returns>
+    public bool spendCoins(int amount)
+    {
+        if (amount > coins)
+        {
+            return false;
+        }
+        coins -= amount;
+        return true;
+    }
+    
+}
