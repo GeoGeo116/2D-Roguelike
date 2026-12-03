@@ -19,10 +19,10 @@ public class PlayerSwordHit : MonoBehaviour
 
     void Hit()
     {
-        Collider[] hits = Physics.OverlapSphere(transform.position, range);
-        foreach (Collider h in hits)
+        Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, range);
+        foreach (Collider2D hit in hits)
         {
-            EnemyHealth enemy = h.GetComponentInParent<EnemyHealth>();
+            EnemyHealth enemy = hit.GetComponentInParent<EnemyHealth>();
             if (enemy != null) enemy.TakeDamage(damage);
         }
     }

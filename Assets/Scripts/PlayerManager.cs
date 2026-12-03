@@ -14,6 +14,10 @@ public class PlayerManager : MonoBehaviour
     public string weaponType; //Can be sword, gun, axe...
     public int coins; //Currency for shop
 
+    public bool hasDefBoosted; //For defence boost in rest room
+
+    [SerializeField] private RouteManager routeManager; //Reference to the route manager
+
     //Stats initially set depending on weapon type
     void Start()
     {
@@ -124,6 +128,14 @@ public class PlayerManager : MonoBehaviour
         coins += amount;
     }
 
+    public void TakeDamage(int amount)
+    {
+        if (amount <= 0 || health <= 0f) return;
+
+        float damageReduction = Mathf.Clamp(defence, 0f, 100f) / 100f;
+        health = Mathf.Max(0f, health - amount * (1f - damageReduction));
+    }
+
     /// <summary>
     /// Attempts to spend <amount> number of coins
     /// </summary>
@@ -138,5 +150,22 @@ public class PlayerManager : MonoBehaviour
         coins -= amount;
         return true;
     }
-    
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.tag == "Exit")
+        {
+            routeManager.RoomCleared();
+        }
+        if(collision.tag == "HealthBoost")
+        {
+            health = 100; //full  health reset on rest
+        }
+        if(collision.tag == "DefBoost" && !hasDefBoosted)
+        {
+            defence += 5;
+            hasDefBoosted = true;
+        }
+    }
+
 }

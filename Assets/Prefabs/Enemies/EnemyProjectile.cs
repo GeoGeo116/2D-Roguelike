@@ -1,20 +1,18 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(Rigidbody2D))]
 public class EnemyProjectile : MonoBehaviour
 {
     public float speed = 6f;
     public int damage = 1;
     public float lifetime = 4f;
 
-    private Vector3 direction;
-    private bool launched;
+    private Rigidbody2D rb;
 
     void Awake()
     {
-        Rigidbody rb = GetComponent<Rigidbody>();
-        rb.useGravity = false;
-        rb.isKinematic = true;  
+        rb = GetComponent<Rigidbody2D>();
+        rb.gravityScale = 0f;
     }
 
     void Start()
@@ -22,29 +20,26 @@ public class EnemyProjectile : MonoBehaviour
         Destroy(gameObject, lifetime);
     }
 
-    public void Launch(Vector3 dir)
+    public void Launch(Vector2 direction)
     {
-        dir.y = 0f;
-        direction = dir.normalized;
-        launched = true;
+        if (direction.sqrMagnitude <= Mathf.Epsilon)
+        {
+            Debug.LogError("Enemy projectile cannot launch with a zero direction.", this);
+            Destroy(gameObject);
+            return;
+        }
+
+        rb.linearVelocity = direction.normalized * speed;
     }
 
-    void Update()
-    {
-        if (launched)
-            transform.position += direction * speed * Time.deltaTime;
-    }
-
-    void OnTriggerEnter(Collider other)
+    void OnTriggerEnter2D(Collider2D other)
     {
         if (other.isTrigger) return;
         if (other.GetComponentInParent<EnemyHealth>() != null) return;
 
-        if (other.CompareTag("Player") || other.GetComponentInParent<EnemyProjectile>() != null == false && other.transform.root.CompareTag("Player"))
-        {
-            Debug.Log("Projectile hit player for " + damage);
-            other.SendMessageUpwards("TakeDamage", damage, SendMessageOptions.DontRequireReceiver);
-        }
+        PlayerManager player = other.GetComponentInParent<PlayerManager>();
+        if (player != null)
+            player.TakeDamage(damage);
 
         Destroy(gameObject);
     }
