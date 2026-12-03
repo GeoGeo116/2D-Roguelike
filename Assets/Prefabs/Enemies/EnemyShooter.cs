@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(Rigidbody2D))]
 public class EnemyShooter : MonoBehaviour
 {
     public EnemyProjectile projectilePrefab;
@@ -9,40 +9,62 @@ public class EnemyShooter : MonoBehaviour
     public float preferredDistance = 4f;
     public float distanceBuffer = 1.5f;
     public float fireCooldown = 2f;
-    public float spawnHeight = 0.5f;
     public float spawnForwardOffset = 1f;
     public float wallCheckDistance = 1.2f;
     public AudioClip shootClip;
     [Range(0f, 1f)] public float volume = 0.7f;
 
-    private Rigidbody rb;
+    private Rigidbody2D rb;
+    private Collider2D bodyCollider;
     private Transform player;
     private float nextFire;
 
     void Awake()
     {
-        rb = GetComponent<Rigidbody>();
+        rb = GetComponent<Rigidbody2D>();
+        bodyCollider = GetComponent<Collider2D>();
     }
 
     void Start()
     {
         GameObject p = GameObject.FindGameObjectWithTag("Player");
-        if (p != null) player = p.transform;
+        if (p == null)
+        {
+            Debug.LogError("EnemyShooter could not find a GameObject tagged Player.", this);
+            return;
+        }
+
+        player = p.transform;
+        IgnorePlayerCollisions(p);
         nextFire = Time.time + 1f;
+
+        if (projectilePrefab == null)
+            Debug.LogError("EnemyShooter has no projectile prefab assigned.", this);
+    }
+
+    void IgnorePlayerCollisions(GameObject playerObject)
+    {
+        Collider2D[] enemyColliders = GetComponentsInChildren<Collider2D>();
+        Collider2D[] playerColliders = playerObject.GetComponentsInChildren<Collider2D>();
+
+        foreach (Collider2D enemyCollider in enemyColliders)
+        {
+            foreach (Collider2D playerCollider in playerColliders)
+                Physics2D.IgnoreCollision(enemyCollider, playerCollider, true);
+        }
     }
 
     void FixedUpdate()
     {
         if (player == null) return;
 
-        Vector3 toPlayer = player.position - transform.position;
-        toPlayer.y = 0f;
+        Vector2 toPlayer = (Vector2)player.position - rb.position;
         float distance = toPlayer.magnitude;
-        Vector3 dir = toPlayer.normalized;
+        Vector2 dir = toPlayer.normalized;
 
         if (distance > detectRange)
         {
-            rb.linearVelocity = Vector3.zero;
+            rb.linearVelocity = Vector2.zero;
         }
         else if (distance > preferredDistance + distanceBuffer)
         {
@@ -50,15 +72,13 @@ public class EnemyShooter : MonoBehaviour
         }
         else if (distance < preferredDistance - distanceBuffer)
         {
-            // too close, back away, but not into a wall
-            bool wallBehind = Physics.Raycast(transform.position, -dir,
-                wallCheckDistance, ~0, QueryTriggerInteraction.Ignore);
+            bool wallBehind = IsWallBehind(-dir);
 
-            rb.linearVelocity = wallBehind ? Vector3.zero : -dir * speed;
+            rb.linearVelocity = wallBehind ? Vector2.zero : -dir * speed;
         }
         else
         {
-            rb.linearVelocity = Vector3.zero;          // good range, hold
+            rb.linearVelocity = Vector2.zero;          // good range, hold
         }
     }
 
@@ -66,31 +86,44 @@ public class EnemyShooter : MonoBehaviour
     {
         if (player == null || projectilePrefab == null) return;
 
-        Vector3 flat = player.position - transform.position;
-        flat.y = 0f;
+        Vector2 toPlayer = (Vector2)player.position - rb.position;
 
-        if (flat.magnitude <= detectRange && Time.time >= nextFire)
+        if (toPlayer.magnitude <= detectRange && Time.time >= nextFire)
         {
-            Shoot(flat);
+            Shoot(toPlayer);
             nextFire = Time.time + fireCooldown;
         }
     }
 
-    void Shoot(Vector3 direction)
+    bool IsWallBehind(Vector2 retreatDirection)
     {
-        Vector3 dir = direction.normalized;
+        float extent = 0f;
+        if (bodyCollider != null)
+        {
+            Vector3 bounds = bodyCollider.bounds.extents;
+            extent = Mathf.Abs(retreatDirection.x) * bounds.x +
+                     Mathf.Abs(retreatDirection.y) * bounds.y;
+        }
 
-        Vector3 origin = transform.position + dir * spawnForwardOffset;
-        origin.y = player.position.y + spawnHeight;
+        Vector2 origin = rb.position + retreatDirection * (extent + 0.01f);
+        RaycastHit2D hit = Physics2D.Raycast(origin, retreatDirection, wallCheckDistance);
 
-        EnemyProjectile proj = Instantiate(projectilePrefab, origin, Quaternion.identity);
+        if (hit.collider == null || hit.collider.isTrigger)
+            return false;
+
+        return hit.collider.GetComponentInParent<EnemyHealth>() == null &&
+               hit.collider.GetComponentInParent<PlayerManager>() == null;
+    }
+
+    void Shoot(Vector2 direction)
+    {
+        Vector2 dir = direction.normalized;
+        Vector2 origin = rb.position + dir * spawnForwardOffset;
+
+        EnemyProjectile proj = Instantiate(projectilePrefab, origin, Quaternion.identity, transform.parent);
         proj.Launch(dir);
-        
 
         if (shootClip != null && Camera.main != null)
             AudioSource.PlayClipAtPoint(shootClip, Camera.main.transform.position, volume);
-
-        Debug.Log("Aiming at " + player.name + " at " + player.position + ", shooter at " + transform.position);
     }
-
 }
