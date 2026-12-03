@@ -20,13 +20,18 @@ public class ShopInteraction : MonoBehaviour
 
         if (Input.GetButtonDown("Interact"))
         {
-            shopMenu.GetComponentInParent<ShopManager>().populateShop();
             shopOpen = !shopOpen;
             shopMenu.SetActive(shopOpen);
 
             if(!shopOpen) textPrompt.text = "Press F to open shop";
             else textPrompt.text = "";
         }
+    }
+
+    public void Initialize(TMP_Text prompt, GameObject menu)
+    {
+        textPrompt = prompt;
+        shopMenu = menu;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
