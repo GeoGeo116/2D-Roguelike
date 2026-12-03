@@ -17,6 +17,7 @@ MonoBehaviour:
   description: 'It feels like a redbull... but better
 
     +10 HP'
+  cost: 60
   category: 2
   stat: 2
   amount: 10

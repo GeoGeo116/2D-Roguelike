@@ -19,7 +19,7 @@ public class PlayerManager : MonoBehaviour
     {
         health = 100;
         maxHealth = 100;
-        coins = 0;
+        coins = 100;
         switch (weaponType)
         {
             case "sword":
@@ -64,12 +64,12 @@ public class PlayerManager : MonoBehaviour
                 if(itemData.duration > 0) //If not temporary
                 {
                     StartCoroutine(ApplyTempStat(itemData.stat, itemData.amount, itemData.duration));
+                    return true;
                 }
                 else
                 {
-                    ChangeStat(itemData.stat, itemData.amount);
+                    return ChangeStat(itemData.stat, itemData.amount);
                 }
-                return true;
             default:
                 return false;
         }
@@ -81,25 +81,27 @@ public class PlayerManager : MonoBehaviour
     /// </summary>
     /// <param name="stat">The target stat/attribute (e.g. health etc.)</param>
     /// <param name="amount">How much to change the stat by</param>
-    private void ChangeStat(Stat stat, float amount)
+    /// <returns>Whether or not the effect can be applied</returns>
+    private bool ChangeStat(Stat stat, float amount)
     {
         switch (stat)
         {
             case Stat.Defence:
                 defence += amount;
-                break;
+                return true;
             case Stat.Health:
+                if(health>=maxHealth)  return false;
                 health = Mathf.Clamp(health+amount, 0, maxHealth); //So it doesnt go below 0 (temp effects)
-                break;
+                return true;
             case Stat.MaxHealth:
                 maxHealth = Mathf.Max(1, maxHealth+amount); //So it doesnt go below 1 (temp)
                 health = Mathf.Min(health,maxHealth);
-                break;
+                return true;
             case Stat.Speed:
                 speed+=amount;
-                break;
+                return true;
             default:
-                break;
+                return false;
         }
     }
 
@@ -117,7 +119,7 @@ public class PlayerManager : MonoBehaviour
         ChangeStat(stat, -amount);
     }
 
-    private void addCoins(int amount)
+    public void addCoins(int amount)
     {
         coins += amount;
     }
@@ -127,7 +129,7 @@ public class PlayerManager : MonoBehaviour
     /// </summary>
     /// <param name="amount">The amount of coins trying to be spent, typically the cost of an item</param>
     /// <returns>Returns true if the purchase can be made, false if not</returns>
-    private bool spendCoins(int amount)
+    public bool spendCoins(int amount)
     {
         if (amount > coins)
         {

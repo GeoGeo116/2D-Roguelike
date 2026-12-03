@@ -17,6 +17,7 @@ MonoBehaviour:
   description: 'Mmmmmm fish
 
     +4 HP'
+  cost: 30
   category: 0
   stat: 2
   amount: 4

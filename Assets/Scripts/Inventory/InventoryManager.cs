@@ -1,14 +1,13 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
-using Unity.Android.Gradle.Manifest;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem.Interactions;
 using UnityEngine.UI;
 
 //Used to manage the players inventory
-public class InventoryManager : MonoBehaviour
+public class InventoryManager : MonoBehaviour, IItemSlotOwner
 {
     public GameObject inventoryMenu;
     private bool activated; //Whether or not menu is activated
@@ -45,7 +44,7 @@ public class InventoryManager : MonoBehaviour
         else if (Input.GetButtonDown("Inventory") && !activated)
         {
             refreshStats();
-            Time.timeScale = 0; //Pauses the game when in the inventory
+            //Time.timeScale = 0; //Pauses the game when in the inventory
             inventoryMenu.SetActive(true);
             activated = true;
         }
@@ -187,5 +186,10 @@ public class InventoryManager : MonoBehaviour
         {
             mainHealth.color = new Color(255,255,255);
         }
+    }
+
+    public bool isInventoryFull()
+    {
+        return inUse>=maxSlots;
     }
 }

@@ -17,6 +17,7 @@ MonoBehaviour:
   description: 'On the road to immortality?
 
     +3 Max Health'
+  cost: 100
   category: 2
   stat: 3
   amount: 3

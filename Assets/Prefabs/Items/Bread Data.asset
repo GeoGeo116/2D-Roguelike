@@ -17,6 +17,7 @@ MonoBehaviour:
   description: 'A nice, warm, toasty loaf of bread.
 
     +3 HP'
+  cost: 20
   category: 0
   stat: 2
   amount: 3
