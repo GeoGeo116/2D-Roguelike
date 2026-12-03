@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public enum ItemCategory{Food, Armour, Scroll}; //What item type it is
+public enum ItemCategory{Food, Armour, Scroll, Totem}; //What item type it is
 public enum Stat {Defence, Speed, Health, MaxHealth}; //Which stat it affects
 
 [CreateAssetMenu(fileName = "ItemData", menuName = "Scriptable Objects/ItemData")]
@@ -11,6 +11,7 @@ public class ItemData : ScriptableObject
     public string itemName;
     public Sprite icon;
     [TextArea] public string description;
+    public int cost;
 
     public ItemCategory category;
     public Stat stat; //Scrollsl only

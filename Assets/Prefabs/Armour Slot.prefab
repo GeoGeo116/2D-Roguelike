@@ -161,7 +161,7 @@ GameObject:
   - component: {fileID: 4583154399237700704}
   - component: {fileID: 1382041169343488315}
   - component: {fileID: 7586925349391788765}
-  - component: {fileID: 1139048665568180354}
+  - component: {fileID: 7597803385844346207}
   m_Layer: 5
   m_Name: Armour Slot
   m_TagString: Untagged
@@ -228,7 +228,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &1139048665568180354
+--- !u!114 &7597803385844346207
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -242,7 +242,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemSlot
   itemData: {fileID: 0}
   isFilled: 0
-  itemImage: {fileID: 5563484547375869749}
-  emptySprite: {fileID: 10917, guid: 0000000000000000f000000000000000, type: 0}
-  selectedBorder: {fileID: 5549458543112522203}
+  isArmourSlot: 0
+  itemImage: {fileID: 0}
+  emptySprite: {fileID: 0}
+  selectedBorder: {fileID: 0}
   selected: 0

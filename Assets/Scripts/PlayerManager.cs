@@ -19,7 +19,7 @@ public class PlayerManager : MonoBehaviour
     {
         health = 100;
         maxHealth = 100;
-        coins = 0;
+        coins = 10;
         switch (weaponType)
         {
             case "sword":
@@ -117,7 +117,7 @@ public class PlayerManager : MonoBehaviour
         ChangeStat(stat, -amount);
     }
 
-    private void addCoins(int amount)
+    public void addCoins(int amount)
     {
         coins += amount;
     }
@@ -127,7 +127,7 @@ public class PlayerManager : MonoBehaviour
     /// </summary>
     /// <param name="amount">The amount of coins trying to be spent, typically the cost of an item</param>
     /// <returns>Returns true if the purchase can be made, false if not</returns>
-    private bool spendCoins(int amount)
+    public bool spendCoins(int amount)
     {
         if (amount > coins)
         {

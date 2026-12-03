@@ -1,14 +1,21 @@
+using UnityEditor.Overlays;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-//Initially a blank slot in the inventory UI
+public interface IItemSlotOwner
+{
+    void DeselectAllSlots();
+    void ShowItemDetails(ItemSlot slot);
+}
+
+//Initially a blank slot in the UI
 //Slot is updated to a weapon when obtained
 public class ItemSlot : MonoBehaviour, IPointerClickHandler //Used to detect clicks (for selecting item)
 {
     public ItemData itemData;
     public bool isFilled; //To check whether the slot is in use
-    public bool isArmourSlot; //To prevent armour slot from being clicked
+    public bool noSelect; //To prevent slots from being clicked
 
     [SerializeField] private Image itemImage;
     [SerializeField] private Sprite emptySprite;//Use UImask for empty sprite image
@@ -17,15 +24,23 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler //Used to detect cli
     public GameObject selectedBorder;
     public bool selected; 
 
-    private InventoryManager inventoryManager;
+    [SerializeField] private GameObject ownerObject;
+    private IItemSlotOwner owner;
 
-    void Start()
+    void Awake()
     {
-        inventoryManager = GameObject.Find("Inventory Panel").GetComponent<InventoryManager>();
+        if (ownerObject == null)
+    {
+        Debug.LogError($"{name} has no owner object assigned.", this);
+        return;
+    }
+    owner = ownerObject.GetComponent<IItemSlotOwner>();
+    if (owner == null)
+        Debug.LogError($"{ownerObject.name} has no component implementing IItemSlotOwner.", ownerObject);
     }
 
     /// <summary>
-    /// Adds an item to the inventory (slot)
+    /// Adds an item to the item slot (slot)
     /// </summary>
     /// <param name="itemData">The item data, containing name, icon and description</param>
     public void AddItem(ItemData itemData)
@@ -37,18 +52,19 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler //Used to detect cli
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if(!isFilled || isArmourSlot) return; //To prevent clicking empty slots or armour slot
+        Debug.Log((isFilled, noSelect, owner));
+        if(!isFilled || noSelect || owner==null) return; //To prevent clicking empty slots or armour slot
         bool wasSelected = selected; //to remember if it was selected before deselecting all
-        inventoryManager.DeselectAllSlots();
+        owner.DeselectAllSlots();
         if (wasSelected) return;
 
         selectedBorder.SetActive(true);
         selected = true;
-        inventoryManager.ShowItemDetails(this); //Updates the description side
+        owner.ShowItemDetails(this); //Updates the description side
     }
     
     /// <summary>
-    /// Called on item toss to remove the item from the players inventory
+    /// Called on item toss to remove the item from the item slot
     /// </summary>
     public void ClearItem()
     {
