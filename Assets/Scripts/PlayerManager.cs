@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using JetBrains.Annotations;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,6 +12,7 @@ public class PlayerManager : MonoBehaviour
     public float maxHealth;
     public float defence; //Multiplicative, e.g. 50 defence reduces health by 50%
     public float speed;
+    public int attackDamage;
     public string weaponType; //Can be sword, gun, axe...
     public int coins; //Currency for shop
 
@@ -29,17 +31,21 @@ public class PlayerManager : MonoBehaviour
             case "sword":
                 speed = 4;
                 defence = 25;
+                attackDamage = 34;
                 break;
             case "gun":
                 speed = 5;
                 defence = 10;
+                attackDamage = 20;
                 break;
             case "axe":
                 speed = 3;
                 defence = 50;
+                attackDamage = 50;
                 break;
             default:
                 defence = 0;
+                attackDamage = 34;
                 break;
         }
     }
@@ -133,7 +139,14 @@ public class PlayerManager : MonoBehaviour
         if (amount <= 0 || health <= 0f) return;
 
         float damageReduction = Mathf.Clamp(defence, 0f, 100f) / 100f;
+        float previousHealth = health;
         health = Mathf.Max(0f, health - amount * (1f - damageReduction));
+        ShowDamagePopup(transform.position, previousHealth - health, true);
+    }
+
+    public void ShowDamagePopup(Vector3 position, float damage, bool playerWasHit)
+    {
+        StartCoroutine(DamagePopup.Display(position, damage, playerWasHit));
     }
 
     /// <summary>
@@ -159,7 +172,7 @@ public class PlayerManager : MonoBehaviour
         }
         if(collision.tag == "HealthBoost")
         {
-            health = 100; //full  health reset on rest
+            health = maxHealth;
         }
         if(collision.tag == "DefBoost" && !hasDefBoosted)
         {
@@ -168,4 +181,51 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
+}
+
+public static class DamagePopup
+{
+    public static IEnumerator Display(Vector3 position, float damage, bool playerWasHit)
+    {
+        TMP_FontAsset font = TMP_Settings.defaultFontAsset;
+        if (font == null)
+        {
+            Debug.LogError("Damage popups require a default TextMesh Pro font asset.");
+            yield break;
+        }
+
+        GameObject popupObject = new GameObject("Damage Popup");
+        popupObject.transform.position = position + Vector3.up * 0.7f;
+
+        TextMeshPro text = popupObject.AddComponent<TextMeshPro>();
+        text.font = font;
+        text.fontSize = 12f;
+        text.fontStyle = FontStyles.Bold;
+        text.alignment = TextAlignmentOptions.Center;
+        text.text = damage.ToString("0.#");
+        text.color = playerWasHit ? new Color(1f, 0.2f, 0.2f) : new Color(1f, 0.85f, 0.2f);
+
+        MeshRenderer renderer = popupObject.GetComponent<MeshRenderer>();
+        if (renderer != null)
+            renderer.sortingOrder = 100;
+
+        const float duration = 0.8f;
+        float elapsed = 0f;
+        Color startingColor = text.color;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            popupObject.transform.position += Vector3.up * (0.6f * Time.deltaTime);
+
+            Color color = startingColor;
+            color.a = 1f - Mathf.Clamp01(elapsed / duration);
+            text.color = color;
+
+            yield return null;
+        }
+
+        if (popupObject != null)
+            UnityEngine.Object.Destroy(popupObject);
+    }
 }

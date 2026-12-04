@@ -180,7 +180,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
   speed: 6
-  damage: 1
+  minimumDamage: 8
+  maximumDamage: 15
   lifetime: 5
 --- !u!1 &5735318970881711993
 GameObject:

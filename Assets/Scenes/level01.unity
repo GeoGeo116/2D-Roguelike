@@ -13022,7 +13022,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d3d1c5afdb27674483b0ab2035e9f42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSwordHit
-  damage: 1
   range: 1.2
   cooldown: 0.4
 --- !u!50 &1688009565

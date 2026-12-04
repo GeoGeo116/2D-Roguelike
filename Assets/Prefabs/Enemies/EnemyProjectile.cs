@@ -4,7 +4,8 @@ using UnityEngine;
 public class EnemyProjectile : MonoBehaviour
 {
     public float speed = 6f;
-    public int damage = 1;
+    [Min(1)] public int minimumDamage = 8;
+    [Min(1)] public int maximumDamage = 15;
     public float lifetime = 4f;
 
     private Rigidbody2D rb;
@@ -39,7 +40,7 @@ public class EnemyProjectile : MonoBehaviour
 
         PlayerManager player = other.GetComponentInParent<PlayerManager>();
         if (player != null)
-            player.TakeDamage(damage);
+            player.TakeDamage(EnemyHealth.RollAttackDamage(minimumDamage, maximumDamage));
 
         Destroy(gameObject);
     }

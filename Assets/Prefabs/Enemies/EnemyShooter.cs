@@ -9,6 +9,9 @@ public class EnemyShooter : MonoBehaviour
     public float preferredDistance = 4f;
     public float distanceBuffer = 1.5f;
     public float fireCooldown = 2f;
+    public int attackAnimationIndex = 2;
+    public float separationRadius = 2.2f;
+    public float separationStrength = 2f;
     public float spawnForwardOffset = 1f;
     public float wallCheckDistance = 1.2f;
     public AudioClip shootClip;
@@ -17,12 +20,15 @@ public class EnemyShooter : MonoBehaviour
     private Rigidbody2D rb;
     private Collider2D bodyCollider;
     private Transform player;
+    private EnemyHealth enemyHealth;
     private float nextFire;
+    private float attackAnimationEndTime;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         bodyCollider = GetComponent<Collider2D>();
+        enemyHealth = GetComponent<EnemyHealth>();
     }
 
     void Start()
@@ -37,6 +43,9 @@ public class EnemyShooter : MonoBehaviour
         player = p.transform;
         IgnorePlayerCollisions(p);
         nextFire = Time.time + 1f;
+
+        if (enemyHealth == null)
+            Debug.LogError("EnemyShooter requires an EnemyHealth component.", this);
 
         if (projectilePrefab == null)
             Debug.LogError("EnemyShooter has no projectile prefab assigned.", this);
@@ -61,25 +70,50 @@ public class EnemyShooter : MonoBehaviour
         Vector2 toPlayer = (Vector2)player.position - rb.position;
         float distance = toPlayer.magnitude;
         Vector2 dir = toPlayer.normalized;
+        Vector2 desiredVelocity;
 
         if (distance > detectRange)
         {
-            rb.linearVelocity = Vector2.zero;
+            desiredVelocity = Vector2.zero;
         }
         else if (distance > preferredDistance + distanceBuffer)
         {
-            rb.linearVelocity = dir * speed;           // too far, move closer
+            desiredVelocity = dir * speed;
         }
         else if (distance < preferredDistance - distanceBuffer)
         {
             bool wallBehind = IsWallBehind(-dir);
 
-            rb.linearVelocity = wallBehind ? Vector2.zero : -dir * speed;
+            desiredVelocity = wallBehind ? Vector2.zero : -dir * speed;
         }
         else
         {
-            rb.linearVelocity = Vector2.zero;          // good range, hold
+            desiredVelocity = Vector2.zero;
         }
+
+        Vector2 separation = EnemySeparation.Calculate(enemyHealth, rb.position, separationRadius);
+        if (separation.sqrMagnitude > 0.001f)
+        {
+            if (distance <= detectRange && desiredVelocity.sqrMagnitude > 0.001f)
+            {
+                Vector2 direction = desiredVelocity.normalized + separation * separationStrength;
+                desiredVelocity = direction.sqrMagnitude > 0.001f
+                    ? direction.normalized * speed
+                    : Vector2.zero;
+            }
+            else
+            {
+                desiredVelocity = Vector2.ClampMagnitude(separation * speed * separationStrength, speed * 0.5f);
+            }
+        }
+
+        rb.linearVelocity = desiredVelocity;
+
+        if (enemyHealth != null)
+            enemyHealth.FaceDirection(toPlayer.x);
+
+        if (enemyHealth != null && Time.time >= attackAnimationEndTime)
+            enemyHealth.SetMoving(rb.linearVelocity.sqrMagnitude > 0.001f);
     }
 
     void Update()
@@ -87,6 +121,8 @@ public class EnemyShooter : MonoBehaviour
         if (player == null || projectilePrefab == null) return;
 
         Vector2 toPlayer = (Vector2)player.position - rb.position;
+        if (enemyHealth != null)
+            enemyHealth.FaceDirection(toPlayer.x);
 
         if (toPlayer.magnitude <= detectRange && Time.time >= nextFire)
         {
@@ -119,6 +155,12 @@ public class EnemyShooter : MonoBehaviour
     {
         Vector2 dir = direction.normalized;
         Vector2 origin = rb.position + dir * spawnForwardOffset;
+
+        if (enemyHealth != null)
+        {
+            float animationDuration = enemyHealth.PlayAnimation(PlayerState.ATTACK, attackAnimationIndex);
+            attackAnimationEndTime = Time.time + animationDuration;
+        }
 
         EnemyProjectile proj = Instantiate(projectilePrefab, origin, Quaternion.identity, transform.parent);
         proj.Launch(dir);
