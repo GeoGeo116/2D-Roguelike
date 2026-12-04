@@ -43,6 +43,8 @@ public class EnemyProjectile : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        Debug.Log("Projectile touched " + other.name, other);
+        
         if (other.isTrigger) return;
         if (other.GetComponentInParent<EnemyHealth>() != null) return;
 

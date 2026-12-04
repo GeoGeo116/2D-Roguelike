@@ -70,6 +70,8 @@ public class EnemyShooter : MonoBehaviour
 
     void Shoot(Vector2 direction)
     {
+        Debug.Log(name + " firing", gameObject);
+        
         Vector2 dir = direction.normalized;
         dir = Quaternion.Euler(0f, 0f, Random.Range(-spreadAngle, spreadAngle)) * dir;
 
@@ -79,5 +81,6 @@ public class EnemyShooter : MonoBehaviour
 
         if (shootClip != null && Camera.main != null)
             AudioSource.PlayClipAtPoint(shootClip, Camera.main.transform.position, volume);
+            
     }
 }

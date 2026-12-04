@@ -20,6 +20,9 @@ public class EnemyHealth : MonoBehaviour
     private PlayerManager damagePopupHost;
 
     public event Action<EnemyHealth> Died;
+    public int CurrentHealth => currentHealth;
+    public int MaxHealth => maxHealth;
+    public bool IsDead => isDead;
 
     void Awake()
     {
