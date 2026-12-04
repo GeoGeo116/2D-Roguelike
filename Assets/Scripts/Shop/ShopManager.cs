@@ -27,6 +27,9 @@ public class ShopManager : MonoBehaviour, IItemSlotOwner
         coins.text = "Coins: "+player.coins;
     }
 
+    /// <summary>
+    /// Populates the shop with random items on room load
+    /// </summary>
     public void populateShop()
     {
         foreach (ItemSlot slot in shopSlots)
@@ -74,6 +77,10 @@ public class ShopManager : MonoBehaviour, IItemSlotOwner
         detailsDescription.text = string.Empty;
     }
 
+    /// <summary>
+    /// Attempts to buy the item from the shop
+    /// If player has enough coins and inv space, it allows the purchase
+    /// </summary>
     public void tryBuyItem()
     {
         ItemSlot selectedSlot = shopSlots.Find(slot => slot.selected);

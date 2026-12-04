@@ -31,6 +31,11 @@ public class CombatController : MonoBehaviour
         SpawnEnemies();
     }
 
+    /// <summary>
+    /// To make sure that the spawn points and enemy prefabs lists are valid
+    /// (AI-GENERATED FUNCTION)
+    /// </summary>
+    /// <returns>True if the setup is valid, false if not</returns>
     private bool ValidateSetup()
     {
         if (enemyPrefabs == null || enemyPrefabs.Length == 0)
@@ -66,6 +71,10 @@ public class CombatController : MonoBehaviour
         return true;
     }
 
+    /// <summary>
+    /// Spawns the enemies continuously until the required amount is met
+    /// Will not have more than maxAlive alive at any time
+    /// </summary>
     private void SpawnEnemies()
     {
         while(aliveCount < maxAlive && spawnedCount < killQuota)
@@ -74,6 +83,9 @@ public class CombatController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Spawns a random enemy from the list of enemy prefabs
+    /// </summary>
     private void SpawnEnemy()
     {
         EnemyHealth prefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
@@ -81,14 +93,19 @@ public class CombatController : MonoBehaviour
 
         EnemyHealth enemy = Instantiate(prefab,spawnPoint.position,spawnPoint.rotation,transform);
 
-        enemy.Died += HandleEnemyDied;
+        enemy.Died += HandleEnemyDied; //Adds a listner so that the game knows when the enemy dies
         spawnedCount++;
         aliveCount++;
     }
 
+    /// <summary>
+    /// Updates variables to do with enemy counts
+    /// Once all enemies killed, calls CompleteRoom()
+    /// </summary>
+    /// <param name="enemy">The enemy (specifically health script) of the enemy that has died</param>
     private void HandleEnemyDied(EnemyHealth enemy)
     {
-        enemy.Died -= HandleEnemyDied;
+        enemy.Died -= HandleEnemyDied;  //Removes listner
         aliveCount--;
         defeatedCount++;
 
@@ -104,6 +121,9 @@ public class CombatController : MonoBehaviour
         SpawnEnemies();
     }
 
+    /// <summary>
+    /// Once all enemies are killed, loads the end room prefab for treasure
+    /// </summary>
     private void CompleteRoom()
     {
         if (roomComplete)

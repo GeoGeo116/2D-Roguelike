@@ -186,7 +186,7 @@ public class RouteManager : MonoBehaviour
         }
         if(type == RoomType.Combat)
         {
-            player.GetComponent<PlayerManager>().hasCollectedTreasure = true;
+            player.GetComponent<PlayerManager>().hasCollectedTreasure = false;
             CombatController controller = room.GetComponentInChildren<CombatController>();
             if (controller == null)
                 Debug.LogError("The combat room prefab needs a CombatController in its hierarchy.", room);
