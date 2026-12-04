@@ -27,7 +27,6 @@ public class ShopInteraction : MonoBehaviour
             else textPrompt.text = "";
         }
     }
-
     public void Initialize(TMP_Text prompt, GameObject menu)
     {
         textPrompt = prompt;
