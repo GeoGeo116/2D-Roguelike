@@ -173,12 +173,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70d648691df6aa04dbaa90cb27c12837, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShooter
-  projectilePrefab: {fileID: 0}
+  projectilePrefab: {fileID: 3915683474663055462, guid: e353f9f903f93a94db9a8238d744b1dd, type: 3}
   speed: 1.5
   detectRange: 12
   preferredDistance: 6
   distanceBuffer: 1
   fireCooldown: 2
-  spawnHeight: 0.5
+  spawnForwardOffset: 0.8
+  spreadAngle: 8
   shootClip: {fileID: 0}
   volume: 0.7

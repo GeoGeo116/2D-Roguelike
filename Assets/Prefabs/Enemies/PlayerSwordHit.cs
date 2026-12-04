@@ -13,17 +13,13 @@ public class PlayerSwordHit : MonoBehaviour
         if (Input.GetMouseButtonDown(0) && Time.time >= nextTime)
         {
             nextTime = Time.time + cooldown;
-            Hit();
-        }
-    }
 
-    void Hit()
-    {
-        Collider[] hits = Physics.OverlapSphere(transform.position, range);
-        foreach (Collider h in hits)
-        {
-            EnemyHealth enemy = h.GetComponentInParent<EnemyHealth>();
-            if (enemy != null) enemy.TakeDamage(damage);
+            Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, range);
+            foreach (Collider2D h in hits)
+            {
+                EnemyHealth enemy = h.GetComponentInParent<EnemyHealth>();
+                if (enemy != null) enemy.TakeDamage(damage);
+            }
         }
     }
 

@@ -2783,6 +2783,76 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4583154399237700704, guid: 4377550a8d7d2ee459111a4e1f0546c2, type: 3}
   m_PrefabInstance: {fileID: 175671556}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &176637177
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 176637179}
+  - component: {fileID: 176637178}
+  m_Layer: 0
+  m_Name: QuestManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &176637178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 176637177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39b935133974ef2408fabb7b9eb8bb49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::QuestManager
+  availableQuests:
+  - title: Cull the Guards
+    goal: 0
+    target: 5
+    rewardText: 'Reward: +1 heart'
+    progress: 0
+    completed: 0
+  - title: Slayer
+    goal: 0
+    target: 12
+    rewardText: 'Reward: a new weapon'
+    progress: 0
+    completed: 0
+  - title: Room Sweeper
+    goal: 1
+    target: 3
+    rewardText: 'Reward: +damage'
+    progress: 0
+    completed: 0
+  - title: Climber
+    goal: 2
+    target: 5
+    rewardText: 'Reward: a healing potion'
+    progress: 0
+    completed: 0
+  startRandomQuestOnPlay: 1
+--- !u!4 &176637179
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 176637177}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.01271, y: -0, z: -1.5972}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &179242368
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30175,3 +30245,4 @@ SceneRoots:
   - {fileID: 1917432896}
   - {fileID: 432216781}
   - {fileID: 341970296}
+  - {fileID: 176637179}

@@ -44,6 +44,7 @@ public class EnemyHealth : MonoBehaviour
 
     void Die()
     {
+        QuestEvents.RaiseEnemyKilled();
         PlaySound(deathClip);
         Destroy(gameObject);
     }

@@ -1,50 +1,55 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(Rigidbody2D))]
 public class EnemyProjectile : MonoBehaviour
 {
     public float speed = 6f;
     public int damage = 1;
-    public float lifetime = 4f;
+    public float lifetime = 2.5f;
+    public float maxDistance = 20f;
 
-    private Vector3 direction;
+    private Vector2 direction;
+    private Vector2 startPos;
     private bool launched;
 
     void Awake()
     {
-        Rigidbody rb = GetComponent<Rigidbody>();
-        rb.useGravity = false;
-        rb.isKinematic = true;  
+        Rigidbody2D rb = GetComponent<Rigidbody2D>();
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        rb.gravityScale = 0f;
     }
 
     void Start()
     {
+        startPos = transform.position;
         Destroy(gameObject, lifetime);
     }
 
-    public void Launch(Vector3 dir)
+    public void Launch(Vector2 dir)
     {
-        dir.y = 0f;
         direction = dir.normalized;
         launched = true;
     }
 
     void Update()
     {
-        if (launched)
-            transform.position += direction * speed * Time.deltaTime;
+        if (!launched) return;
+
+        transform.position += (Vector3)(direction * speed * Time.deltaTime);
+
+        if (((Vector2)transform.position - startPos).sqrMagnitude > maxDistance * maxDistance)
+            Destroy(gameObject);
     }
 
-    void OnTriggerEnter(Collider other)
+    void OnTriggerEnter2D(Collider2D other)
     {
         if (other.isTrigger) return;
         if (other.GetComponentInParent<EnemyHealth>() != null) return;
 
-        if (other.CompareTag("Player") || other.GetComponentInParent<EnemyProjectile>() != null == false && other.transform.root.CompareTag("Player"))
-        {
-            Debug.Log("Projectile hit player for " + damage);
+        bool hitPlayer = other.CompareTag("Player") || other.transform.root.CompareTag("Player");
+
+        if (hitPlayer)
             other.SendMessageUpwards("TakeDamage", damage, SendMessageOptions.DontRequireReceiver);
-        }
 
         Destroy(gameObject);
     }
