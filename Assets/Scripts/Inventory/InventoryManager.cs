@@ -45,7 +45,7 @@ public class InventoryManager : MonoBehaviour, IItemSlotOwner
         else if (Input.GetButtonDown("Inventory") && !activated)
         {
             refreshStats();
-            //Time.timeScale = 0; //Pauses the game when in the inventory
+            Time.timeScale = 0; //Pauses the game when in the inventory
             inventoryMenu.SetActive(true);
             activated = true;
         }
@@ -174,17 +174,16 @@ public class InventoryManager : MonoBehaviour, IItemSlotOwner
     /// </summary>
     public void refreshStats()
     {
-        healthStat.text = "HP: \n"+player.health+"/"+player.maxHealth;
+        healthStat.text = "HP: \n"+Mathf.Round(player.health)+"/"+player.maxHealth;
         defenceStat.text = "Def: \n"+player.defence;
         speedStat.text = "Spd: \n"+player.speed; 
-        coinsStat.text = "Coins: \n"+player.coins; 
-        mainHealth.text = "HP: "+player.health+"/"+player.maxHealth;
+        coinsStat.text = "Coins: \n"+player.coins;
     }
 
     //Updates the main UI health
     private void updateMainHealth()
     {
-        mainHealth.text = "HP: " + player.health + "/" + player.maxHealth;
+        mainHealth.text = "HP: " + Mathf.Round(player.health) + "/" + player.maxHealth;
         float healthRatio = player.maxHealth > 0f ? player.health / player.maxHealth : 0f;
         mainHealth.color = healthRatio <= 0.2f ? Color.red : Color.white;
     }

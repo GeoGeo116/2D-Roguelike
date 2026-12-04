@@ -18,6 +18,7 @@ public class PlayerManager : MonoBehaviour
     public int coins; //Currency for shop
 
     public bool hasDefBoosted; //For defence boost in rest room
+    public bool hasCollectedTreasure; //for combat room
 
     [SerializeField] private RouteManager routeManager; //Reference to the route manager
     private bool isDead;
@@ -187,6 +188,11 @@ public class PlayerManager : MonoBehaviour
         {
             defence += 5;
             hasDefBoosted = true;
+        }
+        if(collision.tag == "Treasure")
+        {
+            coins += 100;
+            hasCollectedTreasure = true;
         }
     }
 
