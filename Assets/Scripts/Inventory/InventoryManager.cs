@@ -35,6 +35,7 @@ public class InventoryManager : MonoBehaviour, IItemSlotOwner
 
     void Update()
     {
+        updateMainHealth();
         if (Input.GetButtonDown("Inventory") && activated)
         {
             Time.timeScale = 1; //Unpauses the game when exit inventory
@@ -178,14 +179,14 @@ public class InventoryManager : MonoBehaviour, IItemSlotOwner
         speedStat.text = "Spd: \n"+player.speed; 
         coinsStat.text = "Coins: \n"+player.coins; 
         mainHealth.text = "HP: "+player.health+"/"+player.maxHealth;
-        if(player.health/player.maxHealth <= 0.2) //If health less than 20% set to red else white
-        {
-            mainHealth.color = new Color(255,0,0);
-        }
-        else
-        {
-            mainHealth.color = new Color(255,255,255);
-        }
+    }
+
+    //Updates the main UI health
+    private void updateMainHealth()
+    {
+        mainHealth.text = "HP: " + player.health + "/" + player.maxHealth;
+        float healthRatio = player.maxHealth > 0f ? player.health / player.maxHealth : 0f;
+        mainHealth.color = healthRatio <= 0.2f ? Color.red : Color.white;
     }
 
     public bool isInventoryFull()
