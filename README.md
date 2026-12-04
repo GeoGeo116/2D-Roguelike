@@ -3,6 +3,7 @@ Used Packages (Unity Store):
   - Weapon SFX: https://assetstore.unity.com/packages/audio/sound-fx/demo-ancient-weapons-pack-free-173519
   - Footsteps: https://assetstore.unity.com/packages/audio/sound-fx/foley/footsteps-essentials-189879
   - Menu Music: https://assetstore.unity.com/packages/audio/music/8bit-music-062022-225623
+  - In game music: https://assetstore.unity.com/packages/audio/music/orchestral/free-battle-music-pack-54023
 
 External Resources:
   - https://toffeecraft.itch.io/ui-user-interface-mega-pack
