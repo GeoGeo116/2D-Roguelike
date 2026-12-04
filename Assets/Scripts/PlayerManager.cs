@@ -21,6 +21,7 @@ public class PlayerManager : MonoBehaviour
     public bool hasCollectedTreasure; //for combat room
 
     [SerializeField] private RouteManager routeManager; //Reference to the route manager
+    [SerializeField] private AudioClip treasurePickupSound;
     private bool isDead;
 
     //Stats initially set depending on weapon type
@@ -189,10 +190,11 @@ public class PlayerManager : MonoBehaviour
             defence += 5;
             hasDefBoosted = true;
         }
-        if(collision.tag == "Treasure")
+        if(collision.tag == "Treasure" && !hasCollectedTreasure)
         {
             coins += 100;
             hasCollectedTreasure = true;
+            AudioSource.PlayClipAtPoint(treasurePickupSound, transform.position, 1f);    
         }
     }
 

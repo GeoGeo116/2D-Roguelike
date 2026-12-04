@@ -5541,7 +5541,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1200303651
 RectTransform:
   m_ObjectHideFlags: 0
@@ -12903,7 +12903,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1644002675
 RectTransform:
   m_ObjectHideFlags: 0
@@ -13059,6 +13059,7 @@ MonoBehaviour:
   hasDefBoosted: 0
   hasCollectedTreasure: 0
   routeManager: {fileID: 432216782}
+  treasurePickupSound: {fileID: 8300000, guid: 28e09bafeb7e17b4eaa254faea988397, type: 3}
 --- !u!114 &1688009559
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14778,7 +14779,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1952724218
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15440,7 +15441,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2121762950
 Transform:
   m_ObjectHideFlags: 0
