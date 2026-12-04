@@ -7,6 +7,7 @@ TagManager:
   - Exit
   - HealthBoost
   - DefBoost
+  - Treasure
   layers:
   - Default
   - TransparentFX

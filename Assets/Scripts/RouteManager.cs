@@ -39,6 +39,7 @@ public class RouteManager : MonoBehaviour
     [SerializeField] private Transform player;
 
     private int currentLevel = 1;
+    private RoomType currentRoomType;
     private List<RoomType> currentChoices = new();  //Choice(s) for next level
 
     void Start()
@@ -75,12 +76,15 @@ public class RouteManager : MonoBehaviour
         Time.timeScale = 0; //pause
         currentChoices.Clear();
         int count = Random.Range(1,3); //1 or 2 choices
+        RoomType roomToAvoid = currentRoomType == RoomType.CombatEnd
+            ? RoomType.Combat
+            : currentRoomType;
         
         while(currentChoices.Count < count)
         {
             RoomType choice = PickRoomType();
-            //Prevent duplicate choices
-            if (!currentChoices.Contains(choice)) currentChoices.Add(choice);
+            if (choice != roomToAvoid && !currentChoices.Contains(choice))
+                currentChoices.Add(choice);
         }
         choicePanel.SetActive(true); //Display the choice panel
 
@@ -108,7 +112,9 @@ public class RouteManager : MonoBehaviour
     /// <returns>Returns the room type chosen</returns>
     private RoomType PickRoomType()
     {
-        //TODO: Add weighting for rooms
+        if(currentLevel==bossLevel-1){
+            return RoomType.Boss;
+        }
         int rand = Random.Range(1,4);
         switch (rand)
         {
@@ -171,6 +177,7 @@ public class RouteManager : MonoBehaviour
         }
 
         GameObject room = Instantiate(roomPrefab, roomContent); //Creates the room inside the roomContent object
+        currentRoomType = type;
 
         Transform spawnPoint = room.transform.Find("PlayerSpawnPoint");
         if (spawnPoint != null)
@@ -179,6 +186,7 @@ public class RouteManager : MonoBehaviour
         }
         if(type == RoomType.Combat)
         {
+            player.GetComponent<PlayerManager>().hasCollectedTreasure = true;
             CombatController controller = room.GetComponentInChildren<CombatController>();
             if (controller == null)
                 Debug.LogError("The combat room prefab needs a CombatController in its hierarchy.", room);

@@ -17,9 +17,15 @@ public class ShopManager : MonoBehaviour, IItemSlotOwner
     [SerializeField] private TMP_Text detailsDescription;
     [SerializeField] private TMP_Text detailsCost;
     [SerializeField] private Button detailsBuyButton;
+    [SerializeField] private TMP_Text coins;
 
     public List<ItemSlot> shopSlots; //keep track of the items displayed in the shop
     public List<ItemData> allItems; //To choose randomly what items to use
+
+    void Awake()
+    {
+        coins.text = "Coins: "+player.coins;
+    }
 
     public void populateShop()
     {
@@ -82,10 +88,6 @@ public class ShopManager : MonoBehaviour, IItemSlotOwner
             return;
         }
         selectedSlot.ClearItem();
-    }
-
-    public void clearShop()
-    {
-        
+        coins.text = "Coins: "+player.coins;
     }
 }
