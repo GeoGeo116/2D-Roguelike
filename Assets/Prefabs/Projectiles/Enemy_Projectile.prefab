@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8256598476226419628}
   - component: {fileID: 6992797175372697956}
   - component: {fileID: 1195764142726103075}
+  - component: {fileID: -2601660417311983049}
   m_Layer: 0
   m_Name: Enemy_Projectile
   m_TagString: Untagged
@@ -174,3 +175,21 @@ MonoBehaviour:
   damage: 1
   lifetime: 2.5
   maxDistance: 20
+--- !u!114 &-2601660417311983049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3747308262614941878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5075a2c6a76b839458633ccf5af83b7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileVisual
+  coreColor: {r: 0.85, g: 0.55, b: 1, a: 1}
+  tailColor: {r: 0.45, g: 0.1, b: 0.85, a: 0}
+  trailTime: 0.35
+  trailWidth: 0.3
+  pulseSpeed: 12
+  pulseAmount: 0.15

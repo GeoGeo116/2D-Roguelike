@@ -24346,6 +24346,10 @@ PrefabInstance:
       propertyPath: m_Mass
       value: 0.1
       objectReference: {fileID: 0}
+    - target: {fileID: 4142066986780339866, guid: 457124df2a689b4448655585a3e0becf, type: 3}
+      propertyPath: hurtClip
+      value: 
+      objectReference: {fileID: 8300000, guid: e1c46311240d04071ad00f2e40cc164e, type: 3}
     - target: {fileID: 4456458757622955733, guid: 457124df2a689b4448655585a3e0becf, type: 3}
       propertyPath: m_Name
       value: Enemy Charger 1
@@ -26734,6 +26738,10 @@ PrefabInstance:
     - target: {fileID: 3048965827759162157, guid: a2d9fca59363e3440a7ec5066b787dcb, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -0.023
+      objectReference: {fileID: 0}
+    - target: {fileID: 4142066986780339866, guid: a2d9fca59363e3440a7ec5066b787dcb, type: 3}
+      propertyPath: hurtClip
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4142066986780339866, guid: a2d9fca59363e3440a7ec5066b787dcb, type: 3}
       propertyPath: maxHealth
