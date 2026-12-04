@@ -184,14 +184,9 @@ public class InventoryManager : MonoBehaviour, IItemSlotOwner
     //Updates the main UI health
     private void updateMainHealth()
     {
-        if(player.health/player.maxHealth <= 0.2) //If health less than 20% set to red else white
-        {
-            mainHealth.color = new Color(255,0,0);
-        }
-        else
-        {
-            mainHealth.color = new Color(255,255,255);
-        }
+        mainHealth.text = "HP: " + player.health + "/" + player.maxHealth;
+        float healthRatio = player.maxHealth > 0f ? player.health / player.maxHealth : 0f;
+        mainHealth.color = healthRatio <= 0.2f ? Color.red : Color.white;
     }
 
     public bool isInventoryFull()

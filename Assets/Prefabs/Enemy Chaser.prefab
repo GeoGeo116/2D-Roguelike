@@ -108,7 +108,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a9fe3a8b243d9d4395d7f7d502568be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHealth: 3
+  maxHealth: 100
   hurtClip: {fileID: 0}
   deathClip: {fileID: 0}
   volume: 0.7

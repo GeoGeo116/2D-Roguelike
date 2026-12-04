@@ -2085,6 +2085,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RouteManager
   combatPrefab: {fileID: 645687456872252178, guid: c880757ba957cf64880c739ca5323c72, type: 3}
+  combatEndPrefab: {fileID: 1671399842172753471, guid: 95ef791872b28be4285653835e3b54e5, type: 3}
   restPrefab: {fileID: 7408716086553553324, guid: 22fce45f0f411b440b9eaf385b19bef4, type: 3}
   shopPrefab: {fileID: 1830302354614378328, guid: ac96ad43061bcf7469ec1edfa2900934, type: 3}
   bossPrefab: {fileID: 8511772460714248876, guid: 0b7fca8d5d2b66a4c9363590b98fea0c, type: 3}
@@ -13022,7 +13023,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d3d1c5afdb27674483b0ab2035e9f42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSwordHit
-  damage: 1
   range: 1.2
   cooldown: 0.4
 --- !u!50 &1688009565
