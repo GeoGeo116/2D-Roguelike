@@ -142,9 +142,10 @@ public class PlayerManager : MonoBehaviour
     {
         if (amount <= 0 || isDead || health <= 0f) return;
 
-        float damageReduction = Mathf.Clamp(defence, 0f, 100f) / 100f;
+        float damageReduction = Mathf.Clamp(defence, 0f, 75f) / 100f;
         float previousHealth = health;
-        health = Mathf.Max(0f, health - amount * (1f - damageReduction));
+        float damageTaken = amount * (1f - damageReduction);
+        health = Mathf.Max(0f, health - damageTaken);
         ShowDamagePopup(transform.position, previousHealth - health, true);
 
         if (health <= 0f)

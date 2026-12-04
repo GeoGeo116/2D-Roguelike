@@ -13,6 +13,7 @@ public class UIManager : MonoBehaviour
 
     public void OnGameResumePress() //Resume game from menu
     {
+        Time.timeScale = 1; //Resume game
         pauseUI.SetActive(false);
     }
 
@@ -23,6 +24,7 @@ public class UIManager : MonoBehaviour
 
     public void OnEnterPausePress() //Enter pause menu via pause button
     {
+        Time.timeScale = 0; //pause game
         pauseUI.SetActive(true);
     }
 
