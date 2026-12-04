@@ -32,7 +32,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -2.651, y: 0.884, z: 2.7122557}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5126629429975958504}
   m_Father: {fileID: 0}
@@ -84,7 +84,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 0, b: 0, a: 1}
@@ -173,7 +173,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.3}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -203,6 +203,9 @@ MonoBehaviour:
   preferredDistance: 6
   distanceBuffer: 1
   fireCooldown: 2
+  attackAnimationIndex: 2
+  separationRadius: 2.2
+  separationStrength: 2
   spawnForwardOffset: 1
   wallCheckDistance: 1.2
   shootClip: {fileID: 0}
@@ -261,7 +264,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5620087414748496909, guid: cdf58f088f9ff419b85fa0917cdf4bf8, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.175
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5620087414748496909, guid: cdf58f088f9ff419b85fa0917cdf4bf8, type: 3}
       propertyPath: m_LocalRotation.w
@@ -281,11 +284,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5620087414748496909, guid: cdf58f088f9ff419b85fa0917cdf4bf8, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0.74
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5620087414748496909, guid: cdf58f088f9ff419b85fa0917cdf4bf8, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.76
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5620087414748496909, guid: cdf58f088f9ff419b85fa0917cdf4bf8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

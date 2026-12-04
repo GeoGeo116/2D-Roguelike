@@ -8,6 +8,7 @@ using UnityPipeline.Microsoft.CodeAnalysis.CSharp.Syntax;
 public enum RoomType
 {
     Combat,
+    CombatEnd,
     Rest,
     Shop,
     Boss
@@ -17,6 +18,7 @@ public class RouteManager : MonoBehaviour
 {
     //Room Prefabs
     [SerializeField] private GameObject combatPrefab;
+    [SerializeField] private GameObject combatEndPrefab;
     [SerializeField] private GameObject restPrefab;
     [SerializeField] private GameObject shopPrefab;
     [SerializeField] private GameObject bossPrefab;
@@ -127,21 +129,16 @@ public class RouteManager : MonoBehaviour
     /// Loaded into RoomContent so it can be destroyed easier
     /// </summary>
     /// <param name="type">The room type, combat, shop, etc.</param>
-    private void LoadRoom(RoomType type)
+    public void LoadRoom(RoomType type, bool advanceLevel = true)
     {
-        choicePanel.SetActive(false);
-        currentLevel++;
-
-        for(int i=roomContent.childCount-1; i>=0; i--) //remove all room content
-        {
-            Destroy(roomContent.GetChild(i).gameObject);
-        }
-
         GameObject roomPrefab;
         switch (type)
         {
             case RoomType.Combat:
                 roomPrefab = combatPrefab;
+                break;
+            case RoomType.CombatEnd:
+                roomPrefab = combatEndPrefab;
                 break;
             case RoomType.Rest:
                 roomPrefab = restPrefab;
@@ -158,12 +155,35 @@ public class RouteManager : MonoBehaviour
                 break;
         }
 
+        if (roomPrefab == null)
+        {
+            Debug.LogError("No room prefab is assigned for " + type + ".", this);
+            return;
+        }
+
+        choicePanel.SetActive(false);
+        if (advanceLevel)
+            currentLevel++;
+
+        for(int i=roomContent.childCount-1; i>=0; i--) //remove all room content
+        {
+            Destroy(roomContent.GetChild(i).gameObject);
+        }
+
         GameObject room = Instantiate(roomPrefab, roomContent); //Creates the room inside the roomContent object
 
         Transform spawnPoint = room.transform.Find("PlayerSpawnPoint");
         if (spawnPoint != null)
         {
             player.position = spawnPoint.position;
+        }
+        if(type == RoomType.Combat)
+        {
+            CombatController controller = room.GetComponentInChildren<CombatController>();
+            if (controller == null)
+                Debug.LogError("The combat room prefab needs a CombatController in its hierarchy.", room);
+            else
+                controller.routeManager = this;
         }
         if(type == RoomType.Shop)
         {

@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using System;
 
 public class EnemyHealth : MonoBehaviour
 {
@@ -17,6 +18,8 @@ public class EnemyHealth : MonoBehaviour
     private float visualScaleX;
     private bool isDead;
     private PlayerManager damagePopupHost;
+
+    public event Action<EnemyHealth> Died;
 
     void Awake()
     {
@@ -61,6 +64,7 @@ public class EnemyHealth : MonoBehaviour
         if (currentHealth <= 0)
         {
             isDead = true;
+            Died?.Invoke(this); //Tells listners that it died
             StopAllCoroutines();
             StartCoroutine(Die());
         }
@@ -75,7 +79,7 @@ public class EnemyHealth : MonoBehaviour
     {
         int minimum = Mathf.Max(1, Mathf.Min(minimumDamage, maximumDamage));
         int maximum = Mathf.Max(minimum, Mathf.Max(minimumDamage, maximumDamage));
-        return Random.Range(minimum, maximum + 1);
+        return UnityEngine.Random.Range(minimum, maximum + 1);
     }
 
     public void SetMoving(bool isMoving)

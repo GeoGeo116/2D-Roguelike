@@ -4,6 +4,7 @@ using JetBrains.Annotations;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerManager : MonoBehaviour
 {
@@ -19,6 +20,7 @@ public class PlayerManager : MonoBehaviour
     public bool hasDefBoosted; //For defence boost in rest room
 
     [SerializeField] private RouteManager routeManager; //Reference to the route manager
+    private bool isDead;
 
     //Stats initially set depending on weapon type
     void Start()
@@ -136,12 +138,19 @@ public class PlayerManager : MonoBehaviour
 
     public void TakeDamage(int amount)
     {
-        if (amount <= 0 || health <= 0f) return;
+        if (amount <= 0 || isDead || health <= 0f) return;
 
         float damageReduction = Mathf.Clamp(defence, 0f, 100f) / 100f;
         float previousHealth = health;
         health = Mathf.Max(0f, health - amount * (1f - damageReduction));
         ShowDamagePopup(transform.position, previousHealth - health, true);
+
+        if (health <= 0f)
+        {
+            isDead = true;
+            Time.timeScale = 1f;
+            SceneManager.LoadScene("MainMenu");
+        }
     }
 
     public void ShowDamagePopup(Vector3 position, float damage, bool playerWasHit)
